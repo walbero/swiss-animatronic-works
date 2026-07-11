@@ -12,15 +12,8 @@ function Hero() {
       <div className="hero-content">
         <CharacterCarousel />
 
-        <h1>
-          Living figures.
-          <br />
-          Real emotions.
-        </h1>
+     
 
-        <button>
-          Discover our Characters
-        </button>
       </div>
     </section>
   );

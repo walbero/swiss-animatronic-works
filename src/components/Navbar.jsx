@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import logo from "../assets/images/logo.png";
 
 function Navbar() {
@@ -13,11 +14,11 @@ function Navbar() {
       </div>
 
       <nav>
-        <a href="#">Home</a>
-        <a href="#">Characters</a>
-        <a href="#">Technology</a>
-        <a href="#">Projects</a>
-        <a href="#">Contact</a>
+        <Link to="/">Home</Link>
+        <Link to="/characters">Characters</Link>
+        <Link to="/technology">Technology</Link>
+        <Link to="/projects">Projects</Link>
+        <Link to="/contact">Contact</Link>
       </nav>
     </header>
   );

@@ -5,6 +5,7 @@ import chromAnimatronic from "../assets/images/chromanimatronic.png";
 import brillenmann from "../assets/images/Brillenmann.png";
 import cromagnon from "../assets/images/Cromagnonmensch.png";
 import velociraptor from "../assets/images/velociraptor.png";
+import fokus from "../assets/images/fokus.png";
 
 const characters = [
   {
@@ -34,13 +35,20 @@ const characters = [
     image: velociraptor,
     link: "#",
     offsetY: 90,
-  },
+  },{
+  id: 5,
+  title: "Fokus",
+  image: fokus,
+  link: "#",
+  offsetY: 70,
+},
+
 ];
 
 function CharacterCarousel() {
   const [rotation, setRotation] = useState(0);
 
-  const radius = 300;
+  const radius = 350;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -52,7 +60,7 @@ function CharacterCarousel() {
 
   return (
     <section className="character-carousel">
-      <h2>Our Characters</h2>
+      {/* <h2>Our Characters</h2> */}
 
       <div className="circle-carousel">
         {characters.map((character, index) => {
