@@ -18,8 +18,13 @@ import engel from "../assets/shop/engel-board.png";
 import engelCutout from "../assets/shop/engel-cutout.png";
 import fuchs from "../assets/shop/ts-fuchs-board.jpg";
 import fuchsCutout from "../assets/shop/ts-fuchs-cutout.png";
-
-export const SHOP_CATEGORIES = ["Alle Figuren", "Fantasie", "Menschen", "Puppen", "Maskottchen", "Engel"];
+import host from "../assets/shop/character-host-board.png";
+import hostCutout from "../assets/shop/character-host-cutout.png";
+import bondoid from "../assets/shop/bondoid-board.png";
+import bondoidCutout from "../assets/shop/bondoid-cutout.png";
+import chrome from "../assets/images/chromanimatronic.png";
+import cromagnon from "../assets/images/Cromagnonmensch.png";
+import velociraptor from "../assets/images/velociraptor.png";
 
 // Transparent portraits are separate assets. The original designboards stay unchanged.
 // Descriptive labels stand in for character names the user has not provided.
@@ -47,14 +52,26 @@ export const SHOP_PRODUCTS = [
     description: "Ein Charakter mit vielen Facetten.", image: blonde },
   { id: "engel", name: "Engel", category: "Engel", type: "Barocker Charakter",
     description: "Goldene Flügel und ein besonderer Blick.", image: engel },
+  { id: "host", name: "Character Host", category: "Menschen", type: "Der Gastgeber",
+    description: "Ein Morpho mit Persönlichkeit.", image: host },
+  { id: "bondoid", name: "Bondoid", category: "Menschen", type: "Der Gentleman-Agent",
+    description: "Stil, Charme und ein eigener Kopf.", image: bondoid },
+  { id: "chrom", name: "Chrom Animatronic", category: "Robotik", type: "Morpho-Roboter",
+    description: "Mechanik mit Charakter.", image: chrome, portrait: chrome },
+  { id: "cromagnon", name: "Cromagnon", group: "naturwissenschaft", category: "Naturgeschichte", type: "Naturhistorische Figur",
+    description: "Eine Begegnung mit der Vergangenheit.", image: cromagnon, portrait: cromagnon },
+  { id: "velociraptor", name: "Velociraptor", group: "naturwissenschaft", category: "Naturgeschichte", type: "Naturhistorische Figur",
+    description: "Ein Blick in die Urzeit.", image: velociraptor, portrait: velociraptor },
 ];
 
 const portraits = {
   lederjacke: lederjackeCutout, zweti: zwetiCutout, fitnessguru: fitnessguruCutout,
   panamahut: panamahutCutout, samira: samiraCutout, professor: professorCutout,
   schreibtafel: schreibtafelCutout, blonde: blondeCutout, engel: engelCutout, "ts-fuchs": fuchsCutout,
+  host: hostCutout, bondoid: bondoidCutout,
 };
 for (const product of SHOP_PRODUCTS) {
-  product.portrait = portraits[product.id];
+  product.group ??= "morpho";
+  product.portrait = portraits[product.id] || product.portrait;
   if (product.id === "panamahut") product.previewImage = panamahutCutout;
 }

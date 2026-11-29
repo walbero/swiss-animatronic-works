@@ -9,15 +9,18 @@ import Contact from "./pages/Contact";
 import Shop from "./pages/Shop";
 
 function App() {
-  const isShop = ["/shop", "/characters"].includes(useLocation().pathname.replace(/\/$/, ""));
+  const pathname = useLocation().pathname;
+  const isShop = ["shop", "characters"].includes(pathname.split("/")[1]);
   return (
     <div className={isShop ? "shop-shell" : undefined}>
       <Navbar compact={isShop} />
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/characters" element={<Shop />} />
-        <Route path="/shop" element={<Shop />} />
+        <Route path="/characters" element={<Shop key={pathname} />} />
+        <Route path="/characters/:group" element={<Shop key={pathname} />} />
+        <Route path="/shop" element={<Shop key={pathname} />} />
+        <Route path="/shop/:group" element={<Shop key={pathname} />} />
         <Route path="/technology" element={<Technology />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
