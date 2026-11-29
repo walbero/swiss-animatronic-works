@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LifeCam prüfen · Swiss Animatronic Works</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; object-src 'none'"><style>
+*{box-sizing:border-box}body{margin:0;background:#090c0c;color:#eee9dc;font:16px/1.5 Arial,sans-serif}main{max-width:900px;margin:auto;padding:28px}h1{font:32px Georgia,serif;margin:0 0 12px}p{margin:10px 0;color:#ccc7bb}button,select{font:inherit;border:1px solid #877044;background:#181a17;color:#eee9dc;border-radius:9px;padding:10px 14px}button{cursor:pointer}button:first-of-type{background:#d8a43b;color:#211a0c}button:disabled{opacity:.4;cursor:default}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}video{display:block;max-width:100%;width:640px;aspect-ratio:4/3;background:black;border:1px solid #4b4435;border-radius:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;background:#111715;padding:14px;border-radius:8px}a{color:#f3d58e}label{display:block;margin-top:15px}select{max-width:100%;margin-top:6px}#result{padding:12px 15px;background:#151b18;border-left:3px solid #d8a43b}video[hidden],label[hidden],button[hidden]{display:none}</style></head>
+<body><main><h1>Funktioniert das Kamerabild im Browser?</h1><p>Dieser Test öffnet nur die Kamera. Er verwendet weder den 3D-Drachen noch Gesichtserkennung. Kein Mikrofon, keine Aufnahme und kein Upload.</p><p id="environment"></p><div class="controls"><button type="button" id="start">Kamerabild testen</button><button type="button" id="stop" disabled>Kamera ausschalten</button></div><label id="device-label" hidden>Kamera auswählen<select id="device"></select></label><p id="result" role="status">Bereit. Die Kamera startet erst nach deinem Klick.</p><video id="video" muted autoplay playsinline hidden></video><pre id="details">Noch kein Kameraversuch.</pre><p><a href="./index.html">Zurück zum Drachen-Builder</a></p></main><script type="module">
+const el = id => document.getElementById(id);
+const media = navigator.mediaDevices;
+const browser = navigator.userAgent.includes('Firefox/') ? 'Firefox' : navigator.userAgent.includes('Edg/') ? 'Edge' : navigator.userAgent.includes('Chrome/') ? 'Chromium-Browser / App-Vorschau' : 'Browser';
+el('environment').textContent = 'Geöffnet in: ' + browser + ' · ' + location.origin;
+let stream, generation = 0;
+function release() { stream?.getTracks().forEach(track => track.stop()); stream = null; el('video').pause(); el('video').srcObject = null; el('video').hidden = true; el('stop').disabled = true; }
+async function listCameras() {
+  if (!media?.enumerateDevices) return;
+  try {
+    const cameras = (await media.enumerateDevices()).filter(device => device.kind === 'videoinput');
+    const previous = el('device').value;
+    const chosen = stream?.getVideoTracks()[0]?.getSettings().deviceId || previous;
+    el('device').replaceChildren(...cameras.map((camera, i) => { const option = document.createElement('option'); option.value = camera.deviceId; option.textContent = camera.label || 'Kamera ' + (i + 1); option.selected = camera.deviceId === chosen; return option; }));
+    el('device-label').hidden = cameras.length === 0;
+  } catch {}
+}
+el('start').addEventListener('click', async () => {
+  const token = ++generation;
+  release(); el('start').disabled = true; el('stop').disabled = false;
+  el('result').textContent = 'Bitte erlaube die Kamera in der Abfrage deines Browsers.';
+  el('details').textContent = 'Schritt: Kamera öffnen';
+  let phase = 'Kamera öffnen';
+  try {
+    if (!media?.getUserMedia) throw Object.assign(new Error('Dieser Browser stellt keinen Kamerazugriff bereit.'), {name:'UnsupportedError'});
+    const deviceId = el('device-label').hidden ? '' : el('device').value;
+    const requested = await media.getUserMedia({audio:false,video:deviceId ? {deviceId:{exact:deviceId}} : true});
+    if (token !== generation) { requested.getTracks().forEach(track => track.stop()); return; }
+    stream = requested; phase = 'Videobild starten';
+    el('video').hidden = false; el('video').srcObject = stream;
+    await el('video').play();
+    if (token !== generation) return;
+    const track = stream.getVideoTracks()[0], settings = track.getSettings();
+    el('result').textContent = 'Die Kamera funktioniert im Browser: ' + (track.label || 'Kamera');
+    el('details').textContent = 'Verwendet: ' + (track.label || 'Kamera') + '\nBild: ' + settings.width + ' × ' + settings.height + '\nBildrate: ' + (settings.frameRate || 'vom Treiber bestimmt') + '\nGesichtserkennung: nicht beteiligt';
+    await listCameras();
+  } catch (error) {
+    if (token !== generation) return;
+    release();
+    el('result').textContent = error.name === 'NotReadableError' ? 'Auch der reine Kamerazugriff scheitert. Die Ursache liegt vor dem Drachen und der Gesichtserkennung: Kamerabelegung, Treiber oder Browser.' : error.name === 'NotAllowedError' ? 'Der Browser hat den Zugriff auf die Kamera nicht freigegeben.' : 'Der Kameratest konnte nicht starten.';
+    el('details').textContent = 'Schritt: ' + phase + '\n' + error.name + ': ' + error.message;
+    await listCameras();
+  } finally { if (token === generation) el('start').disabled = false; }
+});
+el('stop').addEventListener('click', () => { generation++; release(); el('start').disabled = false; el('result').textContent = 'Die Kamera ist ausgeschaltet.'; });
+window.addEventListener('pagehide', () => { generation++; release(); });
+</script></body></html>

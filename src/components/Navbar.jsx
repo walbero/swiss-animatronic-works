@@ -16,6 +16,7 @@ function Navbar() {
       <nav>
         <Link to="/">Home</Link>
         <Link to="/characters">Characters</Link>
+        <a href="/builder/drache/">Drachen-Builder</a>
         <Link to="/technology">Technology</Link>
         <Link to="/projects">Projects</Link>
         <Link to="/contact">Contact</Link>

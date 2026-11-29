@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Drachen-Builder von Swiss Animatronic Works: den eigenen Drachen in 3D kennenlernen, ausstatten und den Beispielpreis nachvollziehen.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; object-src 'none'">
+  <title>Dein Drachen-Builder · Swiss Animatronic Works</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./assets/drache-detail.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="./assets/voice/greeting.mp3" as="audio" type="audio/mpeg">
+  <link rel="stylesheet" href="./builder.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script type="module" src="./builder.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Zur Startseite von Swiss Animatronic Works">
+      <img src="./assets/logo.png" alt="Swiss Animatronic Works" width="88" height="88">
+      <div class="brand-text" aria-hidden="true">SWISS<span>ANIMATRONIC WORKS</span></div>
+    </a>
+    <div class="breadcrumb">Kleiner Drache<strong>Dein Builder</strong></div>
+  </header>
+  <main>
+    <div class="intro">
+      <div><p class="eyebrow">Kennenlernen. Ausprobieren. Gestalten.</p><h1>Lerne <span id="dragon-heading">Fino</span> kennen.</h1><p class="subtitle">Entdecke, was dein Drache kann – und was mit ihm möglich wird.</p></div>
+      <label class="name-field">Dein Name für ihn<input id="dragon-name" type="text" value="Fino" maxlength="32" autocomplete="off"></label>
+    </div>
+    <div class="builder-layout">
+      <section class="viewer-column" aria-label="Dein beweglicher Drache in 3D">
+        <div class="touch-toolbar">
+          <div class="touch-modes" role="group" aria-label="Mit dem Drachen interagieren"><button type="button" data-interaction="rotate" aria-pressed="true">Drehen</button><button type="button" data-interaction="stroke" aria-pressed="false" disabled>Streicheln</button><button type="button" data-interaction="pinch" aria-pressed="false" disabled>Zwicken</button></div>
+          <p id="interaction-hint">Ziehen zum Drehen · Scrollen zum Zoomen</p>
+          <div class="encounter-tools">
+            <button type="button" class="sound-icon" id="sound-toggle" aria-label="Ton ausschalten" aria-pressed="true" aria-describedby="voice-status" title="Ton ausschalten"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><g class="sound-waves"><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></g><path class="sound-cross" d="m16 9 6 6m0-6-6 6"/></svg><span id="sound-label" hidden>Ton starten</span></button>
+            <audio id="dragon-audio-player" preload="none" playsinline hidden></audio>
+            <span class="sr-only" id="voice-status" role="status">Ton an</span>
+            <div class="camera-dock">
+            <button type="button" class="camera-icon" id="camera-open" aria-label="Kamera-Begegnung öffnen" aria-haspopup="dialog" aria-controls="camera-card" aria-expanded="false" aria-pressed="false" title="Darf ich deine Kamera benutzen?" disabled><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 5.5 9.5 3h5L16 5.5h3.5A2 2 0 0 1 21.5 7.5v11a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12.5" r="4"/></svg><span class="camera-live-dot" aria-hidden="true"></span></button>
+            <section class="camera-card" id="camera-card" data-camera-state="idle" role="dialog" aria-labelledby="camera-heading" hidden>
+              <button type="button" class="camera-close" id="camera-close" aria-label="Kamera-Fenster schliessen">×</button>
+              <div class="camera-copy"><p class="eyebrow">Ein kleiner Moment zu zweit</p><h2 id="camera-heading">Darf ich deine Kamera benutzen?</h2><p id="camera-status" role="status">Neige deinen Kopf oder zwinkere mir zu – ich mache mit.</p><p class="camera-privacy">Dein Bild bleibt in deinem Browser. Keine Aufnahme, kein Upload. Ohne Mikrofon.</p><div class="camera-actions"><button type="button" id="camera-start">Ja, ausprobieren</button><button type="button" id="camera-decline">Lieber ohne Kamera</button><button type="button" id="camera-stop" hidden>Kamera ausschalten</button></div></div>
+              <canvas id="camera-preview" width="160" height="120" aria-label="Dein Kamerabild, gespiegelt" hidden></canvas>
+              <details id="camera-debug" hidden><summary>Fehlerdetails anzeigen</summary><p id="camera-debug-text"></p><a href="./kamera-test.html" target="_blank" rel="noopener">Reinen Kameratest öffnen</a></details>
+            </section>
+            <video id="camera-video" class="camera-source" autoplay muted playsinline aria-hidden="true" tabindex="-1"></video>
+            </div>
+          </div>
+        </div>
+        <div class="stage" id="dragon-stage" aria-busy="true">
+          <div class="loading" id="model-loading" role="status">
+            <div class="loading-art" aria-hidden="true"><div class="loading-orbit"></div><img src="./assets/drache-detail.jpg" alt="" width="640" height="640" loading="eager" fetchpriority="high" decoding="async"></div>
+            <div class="loading-copy"><p class="eyebrow">Eine Begegnung beginnt</p><h2 id="loading-title">Dein Drache<br> wacht auf.</h2><p class="loading-invitation">Gleich kannst du ihn drehen,<br> entdecken und kennenlernen.</p><div class="loading-status"><span id="loading-label">Ich bin gleich bei dir …</span><progress id="loading-progress" max="1" aria-label="Drachenvorschau vorbereiten"></progress></div></div>
+          </div>
+          <div class="stage-top"><div class="stage-title"><span id="module-heading">Kopf beweglich · Körper in Ruhe</span><small>Schematische 3D-Vorschau</small></div><button id="motion-toggle" type="button" disabled>Bewegung pausieren</button></div>
+          <div class="demo-actions" role="group" aria-label="Bewegungen ausprobieren">
+            <button type="button" data-demo="wink" disabled>Zwinkern</button><button type="button" data-demo="wave" disabled>Hände entdecken</button><button type="button" data-demo="legs" disabled>Freudensprung</button><button type="button" data-demo="joy" disabled>Freuen</button>
+            <button type="button" id="joke-button" disabled>Witz anhören</button>
+          </div>
+        </div>
+        <p class="greeting-bubble" id="greeting-bubble" aria-live="polite" hidden>Schön, dass du da bist.</p>
+        <p class="viewer-message" id="viewer-message" aria-live="polite">Eine erste Begegnung mit deinem Drachen.</p>
+      </section>
+      <div class="right-column">
+        <section class="panel" aria-label="Gesamtpreis und Aufschlüsselung">
+          <p class="price-heading">Dein Drache – einmaliger Gesamtpreis</p><p class="total" id="total-price" aria-live="polite" aria-atomic="true">CHF 790</p><p class="price-note">Beispielpreise für diesen Entwurf · kein verbindliches Angebot</p>
+          <h2 class="breakdown-title">Das steckt in deinem Preis</h2><table class="price-table" aria-label="Aufteilung des Beispielgesamtpreises"><tbody id="price-items"></tbody></table>
+        </section>
+        <section class="panel selection-panel" aria-labelledby="selection-heading">
+          <h2 id="selection-heading">Wie beweglich darf er sein?</h2><p class="selection-intro">Die Figur bleibt vollständig. Du wählst ihre Beweglichkeit.</p>
+          <label class="module"><input type="checkbox" id="option-torso"><span><span class="module-title">Oberkörper und Arme bewegen</span><span class="module-description">Er entdeckt seine Hände und bedankt sich.</span></span><span class="module-price">+ CHF 1’290</span></label>
+          <label class="module"><input type="checkbox" id="option-legs" disabled><span><span class="module-title">Beine bewegen</span><span class="module-description" id="legs-description">Mit Oberkörper wählbar · Bewegung mit Armen und Beinen.</span></span><span class="module-price">+ CHF 1’590</span></label>
+          <label class="module"><input type="checkbox" id="option-platform" disabled><span><span class="module-title">Fahrplattform dazu</span><span class="module-description" id="platform-description">Deine iRobot-Plattform · auch mit starren Beinen.</span></span><span class="module-price">+ CHF 690</span></label>
+          <p class="module-status" id="module-status" aria-live="polite">Beginne mit dem Kopf und lerne ihn kennen.</p>
+        </section>
+      </div>
+    </div>
+    <footer class="concept-footer"><p>Konzeptvorschau · Beispielpreise, noch keine Zahlung.</p><div class="payment-preview" aria-label="Geplante Zahlarten, noch nicht freigeschaltet"><span>Geplante Zahlarten</span><div class="payment-marks"><img src="./assets/payment/visa.png" alt="Visa" width="44" height="28"><img src="./assets/payment/mastercard.png" alt="Mastercard" width="44" height="28"><img src="./assets/payment/amex.png" alt="American Express" width="44" height="28"><img src="./assets/payment/twint.svg" alt="TWINT" width="44" height="28"><span class="prepayment-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 8 9-5 9 5v2H3Zm2 3v7m5-7v7m4-7v7m5-7v7M3 21h18M3 18h18"/></svg>Vorauskasse</span></div></div></footer>
+  </main>
+</body>
+</html>
