@@ -2,10 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useParams, useSearchParams } from "react-router-dom";
 import { SHOP_PRODUCTS } from "../data/shop-products";
 import { CHARACTER_GROUPS } from "../data/character-groups";
+import portraitBounds from "../data/portrait-bounds.json";
 import "./Shop.css";
 
 const PAGE_SIZE = 6;
 const money = new Intl.NumberFormat("de-CH", { style: "currency", currency: "CHF", maximumFractionDigits: 0 });
+
+function Portrait({ product }) {
+  const bounds = portraitBounds[product.id];
+  return <div className="shop-card-portrait">{bounds ? <span className="shop-figure-frame" style={{ aspectRatio: `${bounds.w} / ${bounds.h}` }}>
+    <img src={product.portrait || product.image} alt="" decoding="async" style={{ width: `${bounds.width / bounds.w * 100}%`, height: `${bounds.height / bounds.h * 100}%`, left: `${-bounds.x / bounds.w * 100}%`, top: `${-bounds.y / bounds.h * 100}%` }}/>
+  </span> : <img src={product.portrait || product.image} alt="" decoding="async"/>}</div>;
+}
 
 function GroupIcon({ id }) {
   return <svg className="shop-group-icon" viewBox="0 0 100 140" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
@@ -25,7 +33,7 @@ function GroupCard({ group, base }) {
 }
 
 function ProductCard({ product, onPreview }) {
-  const contents = <><div className="shop-card-portrait"><img src={product.portrait || product.image} alt="" decoding="async"/></div>
+  const contents = <><Portrait product={product}/>
     <div className="shop-card-copy"><p className="shop-card-type">{product.type}</p><h2>{product.name}</h2><p className="shop-card-description">{product.description}</p>
       <div className="shop-card-offer">{product.builder ? <p className="shop-card-price"><span>Beispielpreis ab</span>{money.format(product.examplePrice)}</p> : <p className="shop-card-inquiry">Charaktervorschau</p>}
         <span className="shop-card-action">{product.builder ? "Kennenlernen & konfigurieren" : "Vorschau ansehen"}</span></div></div></>;

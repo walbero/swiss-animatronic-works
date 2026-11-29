@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 
-import bg from "../assets/images/backgrounds/characters-bg.jpg";
 
 function Contact() {
   const formRef = useRef(null);
@@ -42,19 +41,10 @@ function Contact() {
   };
 
   return (
-    <section
-      className="subpage"
-      style={{ backgroundImage: `url(${bg})` }}
-    >
+    <main className="shop-page contact-page">
+      <header className="shop-intro"><div><p className="shop-eyebrow">Swiss Animatronic Works · Contact</p><h1>Kontakt.<em>Hier beginnt deine Idee.</em></h1></div><p className="shop-intro-copy">Eine Figur, ein Museumsexponat oder eine interaktive Installation? Wir freuen uns auf deine Idee.</p></header>
       <div className="contact-container">
         <div className="contact-info">
-          <h1>Contact</h1>
-
-          <p>
-            Do you have an idea for an animatronic character, museum exhibit
-            or interactive installation? We&apos;d love to hear from you.
-          </p>
-
           <h3>Swiss Animatronic Works</h3>
 
           <p>
@@ -110,7 +100,7 @@ function Contact() {
           )}
         </form>
       </div>
-    </section>
+    </main>
   );
 }
 

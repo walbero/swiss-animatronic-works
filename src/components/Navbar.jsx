@@ -4,14 +4,14 @@ import logo from "../assets/images/logo.png";
 import { CHARACTER_GROUPS } from "../data/character-groups";
 
 export default function Navbar({ compact = false }) {
-  const [open, setOpen] = useState(false);
+  const [openLocation, setOpenLocation] = useState(null);
   const menu = useRef(null);
   const location = useLocation();
+  const open = openLocation === location.key;
 
-  useEffect(() => { setOpen(false); }, [location]);
   useEffect(() => {
     if (!open) return;
-    const outside = event => { if (!menu.current?.contains(event.target)) setOpen(false); };
+    const outside = event => { if (!menu.current?.contains(event.target)) setOpenLocation(null); };
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
@@ -19,23 +19,23 @@ export default function Navbar({ compact = false }) {
   return <header className={compact ? "navbar navbar--shop" : "navbar"}>
     <Link className="logo" to="/" aria-label="Swiss Animatronic Works – Startseite">
       <img src={logo} alt="Swiss Animatronic Works Logo" />
-      <div className="logo-text"><h1>SWISS</h1><h2>ANIMATRONIC WORKS</h2></div>
+      <div className="logo-text"><span>SWISS</span><span>ANIMATRONIC WORKS</span></div>
     </Link>
     <nav aria-label="Hauptnavigation">
       <Link to="/">Home</Link>
       <NavLink to="/about">About us</NavLink>
-      <div className="nav-characters" ref={menu} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} onKeyDown={event => { if (event.key === "Escape") { setOpen(false); menu.current.querySelector(".characters-toggle").focus(); } }}>
+      <div className="nav-characters" ref={menu} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenLocation(null); }} onKeyDown={event => { if (event.key === "Escape") { setOpenLocation(null); menu.current.querySelector(".characters-toggle").focus(); } }}>
         <NavLink to="/shop">Webshop</NavLink>
-        <button type="button" className="characters-toggle" aria-label="Figurengruppen anzeigen" aria-expanded={open} aria-controls="characters-submenu" onClick={() => setOpen(value => !value)}>
+        <button type="button" className="characters-toggle" aria-label="Figurengruppen anzeigen" aria-expanded={open} aria-controls="characters-submenu" onClick={() => setOpenLocation(open ? null : location.key)}>
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={open ? "m3 9 4-4 4 4" : "m3 5 4 4 4-4"} /></svg>
         </button>
         <div className="characters-submenu" id="characters-submenu" hidden={!open}>
           {CHARACTER_GROUPS.map(group => <NavLink key={group.id} to={`/shop/${group.id}`}>{group.label}</NavLink>)}
         </div>
       </div>
-      <Link to="/technology">Technology</Link>
-      <Link to="/projects">Projects</Link>
-      <Link to="/contact">Contact</Link>
+      <NavLink to="/technology">Technology</NavLink>
+      <NavLink to="/projects">Projects</NavLink>
+      <NavLink to="/contact">Contact</NavLink>
     </nav>
   </header>;
 }

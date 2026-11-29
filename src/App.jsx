@@ -16,10 +16,10 @@ function LegacyCharacters() {
 
 function App() {
   const pathname = useLocation().pathname;
-  const isShop = ["shop", "about"].includes(pathname.split("/")[1]);
+  const isHome = pathname === "/";
   return (
-    <div className={isShop ? "shop-shell" : undefined}>
-      <Navbar compact={isShop} />
+    <div className={isHome ? "home-shell" : "shop-shell"}>
+      <Navbar compact />
 
       <Routes>
         <Route path="/" element={<Home />} />
