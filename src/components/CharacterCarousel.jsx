@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-import chromAnimatronic from "../assets/images/chromanimatronic.png";
+import chromAnimatronic from "../assets/shop/chrom-morpho-cutout.png";
 import brillenmann from "../assets/images/Brillenmann.png";
 import cromagnon from "../assets/images/Cromagnonmensch.png";
 import velociraptor from "../assets/images/velociraptor.png";
@@ -12,7 +12,7 @@ const characters = [
     id: 1,
     title: "Chrom Animatronic",
     image: chromAnimatronic,
-    link: "/shop/morpho?figur=chrom",
+    link: "/shop/160-cm-roboter",
     offsetY: 30,
   },
   {

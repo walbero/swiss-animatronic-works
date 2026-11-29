@@ -16,7 +16,7 @@ export const CHARACTER_GROUPS = [
   },
   {
     id: "160-cm-roboter", label: "160 cm Roboter", title: ["160 cm Roboter.", "Ein grosser Auftritt."],
-    description: "Hier entsteht der Bereich für unsere 160-cm-Roboter. Deine Projektidee kannst du bereits mit uns besprechen.",
-    teaser: "Charaktere in einer grösseren Dimension.",
+    description: "Unsere grosse Roboterpuppe mit 1,60 m: Entdecke den aktuellen Konstruktionsstand als freigestellte 3D-Visualisierung.",
+    teaser: "Charaktere in einer grösseren Dimension.", preview: "roboterpuppe-160",
   },
 ];

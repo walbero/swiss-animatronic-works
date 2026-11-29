@@ -28,14 +28,14 @@ function GroupCard({ group, base }) {
   return <Link className="shop-card shop-group-card" to={`${base}/${group.id}`} aria-label={`${group.label} entdecken`}>
     <div className="shop-card-portrait">{sample ? <img src={sample.portrait || sample.image} alt="" decoding="async"/> : <GroupIcon id={group.id}/>}</div>
     <div className="shop-card-copy"><p className="shop-card-type">Figurengruppe</p><h2>{group.label}</h2><p className="shop-card-description">{group.teaser}</p>
-      <p className="shop-group-count">{products.length ? `${products.length} Charaktere` : "Individuelle Projekte"}</p><span className="shop-card-action">Bereich entdecken</span></div>
+      <p className="shop-group-count">{products.length ? `${products.length} ${products.length === 1 ? "Charakter" : "Charaktere"}` : "Individuelle Projekte"}</p><span className="shop-card-action">Bereich entdecken</span></div>
   </Link>;
 }
 
 function ProductCard({ product, onPreview }) {
   const contents = <><Portrait product={product}/>
     <div className="shop-card-copy"><p className="shop-card-type">{product.type}</p><h2>{product.name}</h2><p className="shop-card-description">{product.description}</p>
-      <div className="shop-card-offer">{product.builder ? <p className="shop-card-price"><span>Beispielpreis ab</span>{money.format(product.examplePrice)}</p> : <p className="shop-card-inquiry">Charaktervorschau</p>}
+      <div className="shop-card-offer">{product.builder ? <p className="shop-card-price"><span>Beispielpreis ab</span>{money.format(product.examplePrice)}</p> : <p className="shop-card-inquiry">{product.status || "Charaktervorschau"}</p>}
         <span className="shop-card-action">{product.builder ? "Kennenlernen & konfigurieren" : "Vorschau ansehen"}</span></div></div></>;
   return product.builder ? <a className="shop-card shop-card--dragon" href={product.href} aria-label="Fino, kleiner Drache – im 3D-Builder kennenlernen und konfigurieren">{contents}</a>
     : <button className="shop-card" type="button" onClick={() => onPreview(product)} aria-label={`${product.name} – Charaktervorschau ansehen`}>{contents}</button>;
@@ -52,7 +52,8 @@ export default function Shop() {
   const inGroup = SHOP_PRODUCTS.filter(product => product.group === group?.id);
   const products = inGroup;
   const pageCount = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
-  const visibleProducts = products.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  const safePage = Math.min(page, pageCount - 1);
+  const visibleProducts = products.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
   const preview = inGroup.find(product => product.id === searchParams.get("figur") && !product.builder);
   const closePreview = () => {
     if (!searchParams.has("figur")) return;
@@ -78,21 +79,21 @@ export default function Shop() {
 
     {group && <div className="shop-group-links" role="navigation" aria-label="Figurengruppen">
       <Link to={base}>Alle Bereiche</Link>{CHARACTER_GROUPS.map(item => <NavLink key={item.id} to={`${base}/${item.id}`}>{item.label}</NavLink>)}
-      <p className="shop-result-count" role="status">{products.length ? `${products.length} Figuren` : "Individuelle Projekte"}</p>
+      <p className="shop-result-count" role="status">{products.length ? `${products.length} ${products.length === 1 ? "Figur" : "Figuren"}` : "Individuelle Projekte"}</p>
     </div>}
 
     {!group ? <section className="shop-grid shop-grid--groups" aria-label="Die vier Figurengruppen">{CHARACTER_GROUPS.map(item => <GroupCard key={item.id} group={item} base={base}/>)}</section>
-      : products.length ? <section className={`shop-grid${visibleProducts.length <= 3 ? " shop-grid--single-row" : ""}`} aria-label={`${group.label} im Webshop`}>
+      : products.length ? <section className={`shop-grid${visibleProducts.length <= 3 ? " shop-grid--single-row" : ""}${products.length === 1 ? " shop-grid--feature" : ""}`} aria-label={`${group.label} im Webshop`}>
         {visibleProducts.map(product => <ProductCard key={product.id} product={product} onPreview={product => setSearchParams({ figur: product.id })}/>)}</section>
       : <section className="shop-empty-state"><GroupIcon id={group.id}/><div><h2>Deine Idee hat hier ihren Platz.</h2><p>Die Charakterauswahl für diesen Bereich stellen wir gerade zusammen. Erzähle uns schon jetzt von deiner Wunschfigur.</p><Link className="shop-contact-action" to="/contact">Projekt anfragen</Link></div></section>}
 
     <footer className="shop-footer"><p>Unverbindliche Vorschau · Beispielpreise in CHF · noch keine Bestellung oder Zahlung</p>
-      {products.length > PAGE_SIZE && <div className="shop-pagination" role="group" aria-label="Weitere Figuren anzeigen"><button type="button" disabled={page === 0} onClick={() => setPage(value => value - 1)}>Zurück</button><span role="status">Seite {page + 1} von {pageCount}</span><button type="button" disabled={page + 1 >= pageCount} onClick={() => setPage(value => value + 1)}>Weitere Figuren</button></div>}
+      {products.length > PAGE_SIZE && <div className="shop-pagination" role="group" aria-label="Weitere Figuren anzeigen"><button type="button" disabled={safePage === 0} onClick={() => setPage(safePage - 1)}>Zurück</button><span role="status">Seite {safePage + 1} von {pageCount}</span><button type="button" disabled={safePage + 1 >= pageCount} onClick={() => setPage(safePage + 1)}>Weitere Figuren</button></div>}
     </footer>
 
     <dialog className="shop-preview-dialog" ref={dialogRef} aria-labelledby="character-preview-title" onCancel={closePreview} onClose={closePreview} onClick={event => { if (event.target === event.currentTarget) closePreview(); }}>
       {preview && <section className="shop-preview-content"><header><div><p className="shop-eyebrow">Charaktervorschau · {group.label}</p><h2 id="character-preview-title">{preview.name}</h2></div><button type="button" className="shop-preview-close" aria-label="Charaktervorschau schliessen" onClick={closePreview}>×</button></header>
-        <div className="shop-preview-image"><img src={preview.previewImage || preview.image} alt={preview.previewImage ? `Freigestellte Puppenansicht von ${preview.name}` : `Charakteransichten von ${preview.name}`}/></div><p className="shop-preview-note">Charakterentwurf zur Vorschau. Noch keine interaktive Konfiguration.</p></section>}
+        <div className="shop-preview-image"><img src={preview.previewImage || preview.image} alt={preview.previewImage ? `Freigestellte Figurenansicht von ${preview.name}` : `Charakteransichten von ${preview.name}`}/></div><p className="shop-preview-note">{preview.previewNote || "Charakterentwurf zur Vorschau. Noch keine interaktive Konfiguration."}</p></section>}
     </dialog>
   </main>;
 }

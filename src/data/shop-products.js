@@ -22,7 +22,9 @@ import host from "../assets/shop/character-host-board.png";
 import hostCutout from "../assets/shop/character-host-cutout.png";
 import bondoid from "../assets/shop/bondoid-board.png";
 import bondoidCutout from "../assets/shop/bondoid-cutout.png";
-import chrome from "../assets/images/chromanimatronic.png";
+import chrome from "../assets/shop/chrom-morpho-reference.png";
+import chromeCutout from "../assets/shop/chrom-morpho-cutout.png";
+import robot160 from "../assets/shop/roboterpuppe-160-cm-freigestellt.png";
 import cromagnon from "../assets/images/Cromagnonmensch.png";
 import velociraptor from "../assets/images/velociraptor.png";
 
@@ -57,11 +59,15 @@ export const SHOP_PRODUCTS = [
   { id: "bondoid", name: "Bondoid", category: "Menschen", type: "Der Gentleman-Agent",
     description: "Stil, Charme und ein eigener Kopf.", image: bondoid },
   { id: "chrom", name: "Chrom Animatronic", category: "Robotik", type: "Morpho-Roboter",
-    description: "Mechanik mit Charakter.", image: chrome, portrait: chrome },
+    description: "Geplante Chromversion dieses Roboters.", image: chrome, portrait: chromeCutout, previewImage: chromeCutout,
+    status: "Chromversion geplant", previewNote: "Geplante Chromversion des gezeigten Roboters. Vorschau ohne interaktive Konfiguration." },
   { id: "cromagnon", name: "Cromagnon", group: "naturwissenschaft", category: "Naturgeschichte", type: "Naturhistorische Figur",
     description: "Eine Begegnung mit der Vergangenheit.", image: cromagnon, portrait: cromagnon },
   { id: "velociraptor", name: "Velociraptor", group: "naturwissenschaft", category: "Naturgeschichte", type: "Naturhistorische Figur",
     description: "Ein Blick in die Urzeit.", image: velociraptor, portrait: velociraptor },
+  { id: "roboterpuppe-160", name: "Roboterpuppe 160 cm", group: "160-cm-roboter", category: "Robotik", type: "Grosse Roboterpuppe · 1,60 m",
+    description: "Einblick in die Alukonstruktion unserer grossen Roboterpuppe.", image: robot160, portrait: robot160, previewImage: robot160,
+    status: "In Entwicklung", previewNote: "Innenkonstruktion aus dem eigenen Modell «Girlrobot 241128», ohne äussere Körperhülle. Aluminiumdarstellung als Materialstudie; die Roboterpuppe befindet sich in Entwicklung." },
 ];
 
 const portraits = {

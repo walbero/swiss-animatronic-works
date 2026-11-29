@@ -1,3 +1,5 @@
+import robot160 from '../assets/shop/roboterpuppe-160-cm-freigestellt.png';
+import { ROBOT_REFERENCE_MEDIA, RAPTOR_RESEARCH_MEDIA } from './technology-research';
 const base = '/media/technik/';
 const video = (id, title, date, dateLabel) => ({ id, title, date, dateLabel, chapter: '2020', kind: 'video', src: `${base}${id}.mp4`, poster: `${base}${id}-poster.jpg`, credit: 'Eigene Werkstattaufnahme · früher Prototyp' });
 const photo = (id, title) => ({ id, title, date: `${id.slice(0,4)}-${id.slice(4,6)}-${id.slice(6,8)}`, chapter: '2022', kind: 'image', src: `${base}${id}.jpg`, credit: 'Eigene Werkstattaufnahme · Entwicklungsstand 2022' });
@@ -62,6 +64,12 @@ export const TECHNOLOGY_CHAPTERS = [
   { id:'einblicke', label:'Einblicke', title:'Von der Idee zur Bewegung.', description:'Eigene Entwicklung: erste Versuche im April 2020, Formenbau und Kopfmechanik aus 2022 sowie spätere Konzeptstudien.' },
   { id:'2020', label:'2020 · Anfänge', title:'Am Anfang stand der Versuch.', description:'Die frühen Werkstattvideos beginnen am 7. April 2020. Sie zeigen die ersten Kopfprototypen und Versuche mit ihrer Mechanik.' },
   { id:'2022', label:'2022 · Werkstatt', title:'Formen. Bauen. Ausprobieren.', description:'Werkstattaufnahmen von Januar bis Juli 2022: Kopfmechanik, Schalen, Formenbau, Servos und Versuchsaufbauten.' },
+  { id:'robotik-videos', label:'Robotik · Videos', title:'Blick, Gesicht und Bewegung.', description:'Externe Robotikvideos aus unserer Recherchesammlung. Die gezeigten Projekte und Aufnahmen stammen von den jeweils genannten Urhebern.', footer:'Fremdreferenzen aus der Robotik · keine Vorführungen unserer Produkte.' },
+  { id:'velociraptor', label:'Velociraptor · Recherche', title:'Vom Fossil zur Figurenidee.', description:'Anatomie, Grössenvergleiche, Mechanik, Konzeptbilder und Werkzeugrecherche. Deinonychus dient ausdrücklich als Vergleichsmaterial.', footer:'Recherchematerial · Konzeptbilder und externe Referenzen sind gekennzeichnet.' },
   { id:'konzepte', label:'Konzeptstudien', title:'Ideen für die nächsten Schritte.', description:'Visualisierungen zu Proportionen, Bauraum, Elektronik und Energieversorgung. Entwürfe, keine fertigen Produkte.' },
   { id:'referenzen', label:'Inspiration', title:'Ein Blick über die Werkbank hinaus.', description:'Externe Beispiele und Studienmaterial zur Inspiration. Die gezeigten Fremdprojekte stammen von ihren jeweiligen Urhebern.' },
 ];
+TECHNOLOGY_MEDIA.push(
+  { id:'roboterpuppe-160-konstruktion', title:'160-cm-Roboterpuppe – Alukonstruktion', chapter:'konzepte', kind:'image', src:robot160, dateLabel:'Eigene Konstruktion · 160 cm', label:'Innenkonstruktion', credit:'Innenkonstruktion aus dem eigenen Modell «Girlrobot 241128», ohne äussere Körperhülle. Aluminiumdarstellung als Materialstudie; die Roboterpuppe ist in Entwicklung.' },
+  ...ROBOT_REFERENCE_MEDIA, ...RAPTOR_RESEARCH_MEDIA,
+);
