@@ -28,7 +28,7 @@ export function createCameraGaze(head) {
       const dt=Math.max(0,Math.min(.1,delta));elapsed+=dt;
       if(history.at(-1).time===elapsed)history.at(-1).rotation.copy(targetRotation);
       else history.push({time:elapsed,rotation:targetRotation.clone()});
-      const delayedTime=elapsed-headDelay;
+      const delayedTime=elapsed-(idle.headDelay??headDelay);
       while(history.length>2&&history[1].time<=delayedTime)history.shift();
       const first=history[0],second=history[1];
       if(!second||delayedTime<=first.time)delayedTarget.copy(first.rotation);

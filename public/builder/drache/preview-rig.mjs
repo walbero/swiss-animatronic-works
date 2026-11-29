@@ -115,6 +115,20 @@ export function makePreviewRig(source) {
   }
   geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(indices, 4));
   geometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(weights, 4));
+  // A small, local smile raises the mouth corners. It is applied before skinning,
+  // so it follows the existing head/jaw binding and never pulls the neck or eyes.
+  const smileOffsets=new Float32Array(positions.count*3);
+  for(let i=0;i<positions.count;i++) {
+    const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i),ax=Math.abs(x);
+    const corner=smooth(.045,.078,ax)*(1-smooth(.105,.13,ax))*smooth(.365,.39,y)*(1-smooth(.425,.45,y))*smooth(.235,.28,z)*(1-smooth(.38,.42,z))*(neckField.values[i]>.999?1:0);
+    smileOffsets[i*3]=Math.sign(x)*.0045*corner;
+    smileOffsets[i*3+1]=.007*corner;
+    smileOffsets[i*3+2]=-.001*corner;
+  }
+  const smileTarget=new THREE.Float32BufferAttribute(smileOffsets,3);smileTarget.name='Laecheln';
+  const smileIndex=geometry.morphAttributes.position?.length||0;
+  geometry.morphAttributes.position=[...(geometry.morphAttributes.position||[]),smileTarget];
+  geometry.morphTargetsRelative=true;
   const mesh = new THREE.SkinnedMesh(geometry, original.material);
   mesh.name = 'Drache_Originalform_Vorschau';
   mesh.userData.builder_module = 'complete';
@@ -163,6 +177,8 @@ export function makePreviewRig(source) {
   const neutralNeckRotation = new THREE.Quaternion();
 
   function update(time, mode, wink = 0, options = {}) {
+    const mimic=options.face&&!options.reaction?options.face:null;
+    mesh.morphTargetInfluences[smileIndex]=THREE.MathUtils.clamp(mimic?.smile||0,0,1);
     for (const [name, bone] of Object.entries(named)) { bone.rotation.set(0,0,0); bone.scale.set(1,1,1); bone.position.copy(initial[name]); }
     named.head.rotation.y = .10 * Math.sin(time * .85);
     named.head.rotation.x = .025 * Math.sin(time * 1.35);
@@ -181,11 +197,12 @@ export function makePreviewRig(source) {
       named.breath.position.y+=.007*breath;
       named.breath.position.z+=.002*breath;
     }
-    if (options.face && !options.reaction) {
-      const face = options.face;
+    if (mimic) {
+      const face = mimic;
       named.head.rotation.set(face.pitch, face.yaw, face.roll);
       named.eyeLeft.scale.y = 1 - .995 * face.leftBlink;
       named.eyeRight.scale.y = 1 - .995 * face.rightBlink;
+      named.jaw.rotation.x=-.38+.38*THREE.MathUtils.clamp(face.mouthOpen||0,0,1);
     }
     if (options.reaction) {
       const pose = options.reaction;
@@ -205,7 +222,10 @@ export function makePreviewRig(source) {
     }
     if (options.lookTarget) {
       const idle=options.idle||{};
-      const eyeLead=lookAtCamera(options.lookTarget, options.delta || 0, named.head.rotation.z+(idle.roll||0),idle);
+      // Face motion is an offset around the viewing direction. Do not overwrite
+      // it with the automatic camera gaze, as the previous update order did.
+      const intent=mimic?{pitch:mimic.pitch,yaw:mimic.yaw,headDelay:.06}:idle;
+      const eyeLead=lookAtCamera(options.lookTarget, options.delta || 0, named.head.rotation.z+(mimic?0:idle.roll||0),intent);
       named.eyeLeft.rotation.y = THREE.MathUtils.clamp((idle.eyeYaw||0)+(eyeLead?.yaw||0),-.23,.23);
       named.eyeRight.rotation.y = named.eyeLeft.rotation.y;
       named.eyeLeft.rotation.x = THREE.MathUtils.clamp((idle.eyePitch||0)+(eyeLead?.pitch||0),-.16,.16);
@@ -220,12 +240,12 @@ export function makePreviewRig(source) {
       named.jaw.rotation.z=THREE.MathUtils.clamp(pose.side,-.008,.008)*active;
       named.jaw.scale.x=1+THREE.MathUtils.clamp(pose.width,-.018,.018)*active;
     }
-    const blinkScale = 1 - .995 * THREE.MathUtils.clamp(options.blink || 0,0,1);
+    const blinkScale = mimic?1:1 - .995 * THREE.MathUtils.clamp(options.blink || 0,0,1);
     named.eyeLeft.scale.y = Math.min(named.eyeLeft.scale.y,blinkScale);
     named.eyeRight.scale.y = Math.min(named.eyeRight.scale.y,blinkScale);
     for(let step=1;step<neckSegments;step++) named['neckBlend'+step].quaternion.slerpQuaternions(neutralNeckRotation,named.head.quaternion,step/neckSegments);
     mesh.updateMatrixWorld(true);
     skeleton.update();
   }
-  return { group, mesh, update, maxRestError, bones: bones.length, hitTargets, head: named.head, jaw:named.jaw, eyes:{left:named.eyeLeft,right:named.eyeRight}, neckField };
+  return { group, mesh, update, maxRestError, bones: bones.length, hitTargets, head: named.head, jaw:named.jaw, eyes:{left:named.eyeLeft,right:named.eyeRight}, get smile(){return mesh.morphTargetInfluences[smileIndex];}, neckField };
 }

@@ -82,7 +82,7 @@ export function createDragonViewer(container, callbacks = {}) {
   let faceTime = 0;
   let reaction = null;
   let reactionMessage = '';
-  const smoothedFace = { pitch: 0, yaw: 0, roll: 0, leftBlink: 0, rightBlink: 0 };
+  const smoothedFace = { pitch: 0, yaw: 0, roll: 0, leftBlink: 0, rightBlink: 0, mouthOpen:0, smile:0 };
   const parts = [];
   const lids = [];
   const actions = new Map();
@@ -229,7 +229,7 @@ export function createDragonViewer(container, callbacks = {}) {
     event.preventDefault(); touch(interactionMode);
   });
 
-  const platformTask = new STLLoader().loadAsync('./assets/irobot-create3.stl').then(geometry => {
+  const platformTask = new STLLoader().loadAsync(new URL('./assets/irobot-create3.stl',import.meta.url).href).then(geometry => {
     // The supplied Create 3 STEP uses Y as its thin/vertical axis.
     geometry.scale(.001, .001, .001);
     geometry.computeVertexNormals();
@@ -256,7 +256,7 @@ export function createDragonViewer(container, callbacks = {}) {
   });
 
   const modelTask = new Promise((resolve, reject) => {
-    new GLTFLoader().load('./assets/drache/drache.gltf', resolve, progress => {
+    new GLTFLoader().load(new URL('./assets/drache/drache.gltf',import.meta.url).href, resolve, progress => {
       if (progress.total) callbacks.onProgress?.(progress.loaded / progress.total);
     }, reject);
   }).then(gltf => {
@@ -331,7 +331,7 @@ export function createDragonViewer(container, callbacks = {}) {
       const mouthTarget=callbacks.sampleSpeech?.()||{active:0,open:0,width:0,side:0};
       for(const key of Object.keys(speechPose)) { speechPose[key]=THREE.MathUtils.lerp(speechPose[key],mouthTarget[key],Math.min(1,dt*24));if(Math.abs(speechPose[key])<.0001)speechPose[key]=0; }
       const faceActive = face && now - faceTime < 600;
-      if (!paused) for (const key of Object.keys(smoothedFace)) smoothedFace[key] = THREE.MathUtils.lerp(smoothedFace[key], faceActive ? face[key] : 0, Math.min(1, dt * 15));
+      if (!paused) for (const key of Object.keys(smoothedFace)) smoothedFace[key] = THREE.MathUtils.lerp(smoothedFace[key], faceActive ? face[key]||0 : 0, Math.min(1, dt * (key.includes('Blink')?30:18)));
       const reactionPose = reaction && reactionAt(reaction.kind, simulationTime - reaction.start, selection.legs, selection.torso, reaction.replyIndex);
       if (reaction && !reactionPose) clearReaction();
       if (reactionPose && reactionPose.message !== reactionMessage) { reactionMessage = reactionPose.message; callbacks.onMoment?.(reactionPose); }
@@ -351,6 +351,12 @@ export function createDragonViewer(container, callbacks = {}) {
       container.dataset.breath = idle.breath.toFixed(3);
       container.dataset.eyeYaw = previewRig.eyes.left.rotation.y.toFixed(3);
       container.dataset.headYaw = previewRig.head.rotation.y.toFixed(3);
+      container.dataset.headPitch = previewRig.head.rotation.x.toFixed(3);
+      container.dataset.faceTracking = String(Boolean(faceActive));
+      container.dataset.faceMouth = (faceActive?smoothedFace.mouthOpen:0).toFixed(3);
+      container.dataset.faceSmile = previewRig.smile.toFixed(3);
+      container.dataset.eyeClosureLeft = (1-previewRig.eyes.left.scale.y).toFixed(3);
+      container.dataset.eyeClosureRight = (1-previewRig.eyes.right.scale.y).toFixed(3);
       for (const lid of lids) lid.morphTargetInfluences[lid.morphTargetDictionary.Zwinkern] = amount;
     }
     renderer.render(scene, camera);

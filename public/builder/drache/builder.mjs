@@ -83,7 +83,7 @@ function startChatter({ greet = true } = {}) {
     [22000, () => 'Du kannst mich auch von allen Seiten anschauen.'],
     [48000, () => selection.torso ? 'Du kannst mich auch streicheln. Aber bitte nicht zu fest zwicken.' : 'Wie wäre es, wenn wir zusammen meine Hände entdecken?'],
   ]) chatterTimers.push(setTimeout(() => {
-    if (!document.hidden && !momentActive && !voice.speaking && voice.state !== 'waiting') voice.say(line());
+    if (!document.hidden && !camera.active && !camera.pending && !momentActive && !voice.speaking && voice.state !== 'waiting') voice.say(line());
   }, delay));
 }
 
@@ -150,12 +150,12 @@ for (const button of document.querySelectorAll('button[data-interaction]')) butt
 });
 
 const cameraMessages = {
-  idle: 'Neige deinen Kopf oder zwinkere mir zu – ich mache mit.',
+  idle: 'Neige deinen Kopf, öffne den Mund oder lächle – ich mache mit.',
   requesting: 'Bitte erlaube die Kamera in der Abfrage deines Browsers. Du kannst jederzeit abbrechen.',
   starting: 'Die Kamera ist freigegeben. Ich warte auf ihr Bild …',
   loading: 'Einen kleinen Moment – ich bereite unser Kennenlernen vor.',
   searching: 'Die Kamera ist an. Schau in die Kamera, damit ich deinen Kopf und dein Zwinkern sehen kann.',
-  active: 'Schön, dir zu begegnen. Neige deinen Kopf oder zwinkere mir zu.',
+  active: 'Schön, dir zu begegnen. Ich mache deine Kopfbewegungen, deinen Mund, dein Augenschliessen und dein Lächeln mit.',
   declined: 'Wir lernen uns auch ohne Kamera kennen.',
   stopped: 'Die Kamera ist ausgeschaltet. Schön, dass du hier bist.',
   denied: 'Der Kamerazugriff wurde blockiert. Erlaube die Kamera für diese Seite neben der Browser-Adressleiste und versuche es erneut.',
