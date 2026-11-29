@@ -15,7 +15,7 @@ function Navbar({ compact = false }) {
 
       <nav aria-label="Hauptnavigation">
         <Link to="/">Home</Link>
-        <Link to="/characters">Characters</Link>
+        <NavLink to="/characters">Characters</NavLink>
         <NavLink to="/shop">Webshop</NavLink>
         <Link to="/technology">Technology</Link>
         <Link to="/projects">Projects</Link>

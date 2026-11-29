@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { SHOP_CATEGORIES, SHOP_PRODUCTS } from "../data/shop-products";
 import "./Shop.css";
 
@@ -25,6 +26,7 @@ function ProductCard({ product, onPreview }) {
 }
 
 export default function Shop() {
+  const pageName = useLocation().pathname.replace(/\/$/, "") === "/characters" ? "Characters" : "Webshop";
   const [category, setCategory] = useState("Alle Figuren");
   const [page, setPage] = useState(0);
   const [preview, setPreview] = useState(null);
@@ -41,15 +43,15 @@ export default function Shop() {
 
   useEffect(() => {
     const previousTitle = document.title, previousLanguage = document.documentElement.lang;
-    document.title = "Webshop · Swiss Animatronic Works";
+    document.title = `${pageName} · Swiss Animatronic Works`;
     document.documentElement.lang = "de-CH";
     window.scrollTo(0, 0);
     return () => { document.title = previousTitle; document.documentElement.lang = previousLanguage; };
-  }, []);
+  }, [pageName]);
 
   return <main className="shop-page" id="webshop">
     <header className="shop-intro">
-      <div><p className="shop-eyebrow">Swiss Animatronic Works · Webshop</p><h1>Wer darf bei dir <em>lebendig werden?</em></h1></div>
+      <div><p className="shop-eyebrow">Swiss Animatronic Works · {pageName}</p><h1>Wer darf bei dir <em>lebendig werden?</em></h1></div>
       <p className="shop-intro-copy">Lerne Fino im 3D-Builder kennen und gestalte seine Möglichkeiten. Entdecke die weiteren Charaktere als Bildvorschau.</p>
     </header>
 
