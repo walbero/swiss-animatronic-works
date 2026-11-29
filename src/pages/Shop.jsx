@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useParams, useSearchParams } from "react-router-dom";
+import { Link, NavLink, useParams, useSearchParams } from "react-router-dom";
 import { SHOP_PRODUCTS } from "../data/shop-products";
 import { CHARACTER_GROUPS } from "../data/character-groups";
 import "./Shop.css";
@@ -34,8 +34,8 @@ function ProductCard({ product, onPreview }) {
 }
 
 export default function Shop() {
-  const base = useLocation().pathname.startsWith("/characters") ? "/characters" : "/shop";
-  const pageName = base === "/characters" ? "Characters" : "Webshop";
+  const base = "/shop";
+  const pageName = "Webshop";
   const { group: groupId } = useParams();
   const group = CHARACTER_GROUPS.find(item => item.id === groupId);
   const [page, setPage] = useState(0);
