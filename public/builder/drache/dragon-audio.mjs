@@ -1,11 +1,11 @@
-import { DRAGON_GREETING, VOICE_CLIPS, VOICE_NAME } from './voice-clips.mjs';
+import { DRAGON_GREETING, VOICE_CLIPS, VOICE_NAME, VOICE_VERSION } from './voice-clips.mjs';
 import { sampleSpeechMouth } from './mouth-motion.mjs';
 export { DRAGON_GREETING };
 const muteKey = 'saw.dragon.voice-muted';
 const normalize = text => text.normalize('NFC').replace(/\s+/g,' ').trim();
 const clips = new Map(VOICE_CLIPS.map(clip=>[normalize(clip.text),clip]));
 
-// The character always uses the same locally supplied female performance.
+// The character always uses the approved, locally supplied creature voice.
 // There is deliberately no automatic fallback to a system/browser voice.
 export function createDragonVoice(options = {}) {
   const Audio = options.Audio ?? globalThis.Audio;
@@ -75,7 +75,7 @@ export function createDragonVoice(options = {}) {
   function loadTracks() {
     if(options.tracks||!globalThis.fetch||tracksReady||trackLoadPending||disposed||Date.now()<nextTrackLoad)return;
     trackLoadPending=true;
-    fetch(new URL('./assets/voice/mouth-tracks.json',import.meta.url),{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Mundspuren fehlen');return response.json();}).then(data=>{mouthTracks=data;tracksReady=true;publish(state);}).catch(()=>{ /* Retry after the next interaction, without changing the voice. */ }).finally(()=>{trackLoadPending=false;nextTrackLoad=Date.now()+3000;});
+    fetch(new URL('./assets/voice/mouth-tracks.json?v='+VOICE_VERSION,import.meta.url),{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Mundspuren fehlen');return response.json();}).then(data=>{mouthTracks=data;tracksReady=true;publish(state);}).catch(()=>{ /* Retry after the next interaction, without changing the voice. */ }).finally(()=>{trackLoadPending=false;nextTrackLoad=Date.now()+3000;});
   }
   loadTracks();
   function setEnabled(value) {
