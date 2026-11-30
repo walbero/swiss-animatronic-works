@@ -30,6 +30,12 @@ export const TECHNOLOGY_MEDIA = [
   photo('20220408_170059', 'Kopfstruktur und Servomechanik'),
   photo('20220409_190151', 'Arduino und Servo am Testplatz'),
   photo('20220722_153843', 'Arbeit am Charakterkopf'),
+  ...[
+    ['img_8232', 'Werkzeugwand und Montageplatz'],
+    ['img_8234', 'Arbeitsinsel und Werkstattübersicht'],
+    ['img_8235', 'Materiallager und Arbeitsbereiche'],
+    ['img_8236', 'Ein Blick durch die Werkstatt'],
+  ].map(([id, title]) => ({ id: `${id}-werkstatt-2026`, title, date: '2026-11-22', chapter: '2026', kind: 'image', src: `${base}${id}-werkstatt-2026.jpg`, credit: 'Eigene Werkstattaufnahme · 22. November 2026' })),
 ];
 const concepts = [
   ['konzept-proportionen.png', 'Proportionen und Bauraum'], ['konzept-antrieb.png', 'Studie zur Antriebsversorgung'],
@@ -61,9 +67,10 @@ TECHNOLOGY_MEDIA.push(
   { id:'film-grogu', chapter:'referenzen', kind:'link', title:'Adam Savage bringt Grogu zum Leben', credit:'Fremdreferenz · Adam Savage’s Tested', href:'https://www.youtube.com/watch?v=pX74MJjqB4k', description:'Adam Savage Brings Grogu to Life!' },
 );
 export const TECHNOLOGY_CHAPTERS = [
-  { id:'einblicke', label:'Einblicke', title:'Von der Idee zur Bewegung.', description:'Eigene Entwicklung: erste Versuche im April 2020, Formenbau und Kopfmechanik aus 2022 sowie spätere Konzeptstudien.' },
+  { id:'einblicke', label:'Einblicke', title:'Von der Idee zur Bewegung.', description:'Eigene Entwicklung: erste Versuche im April 2020, Formenbau und Kopfmechanik aus 2022 sowie Einblicke in die Werkstatt im November 2026.' },
   { id:'2020', label:'2020 · Anfänge', title:'Am Anfang stand der Versuch.', description:'Die frühen Werkstattvideos beginnen am 7. April 2020. Sie zeigen die ersten Kopfprototypen und Versuche mit ihrer Mechanik.' },
   { id:'2022', label:'2022 · Werkstatt', title:'Formen. Bauen. Ausprobieren.', description:'Werkstattaufnahmen von Januar bis Juli 2022: Kopfmechanik, Schalen, Formenbau, Servos und Versuchsaufbauten.' },
+  { id:'2026', label:'2026 · Werkstatt', title:'Ein Blick in unsere Werkstatt.', description:'Arbeitsplätze, Werkzeugwand und Materiallager: vier Werkstattaufnahmen vom 22. November 2026.', footer:'Eigene Werkstattaufnahmen · 22. November 2026.' },
   { id:'robotik-videos', label:'Robotik · Videos', title:'Blick, Gesicht und Bewegung.', description:'Externe Robotikvideos aus unserer Recherchesammlung. Die gezeigten Projekte und Aufnahmen stammen von den jeweils genannten Urhebern.', footer:'Fremdreferenzen aus der Robotik · keine Vorführungen unserer Produkte.' },
   { id:'velociraptor', label:'Velociraptor · Recherche', title:'Vom Fossil zur Figurenidee.', description:'Anatomie, Grössenvergleiche, Mechanik, Konzeptbilder und Werkzeugrecherche. Deinonychus dient ausdrücklich als Vergleichsmaterial.', footer:'Recherchematerial · Konzeptbilder und externe Referenzen sind gekennzeichnet.' },
   { id:'konzepte', label:'Konzeptstudien', title:'Ideen für die nächsten Schritte.', description:'Visualisierungen zu Proportionen, Bauraum, Elektronik und Energieversorgung. Entwürfe, keine fertigen Produkte.' },

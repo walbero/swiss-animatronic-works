@@ -52,7 +52,7 @@ export default function Technology() {
       {chapter.id==='einblicke'?<div className="tech-grid tech-grid--highlights">
         <MediaCard item={TECHNOLOGY_MEDIA.find(item=>item.id==='VID_20200407_133547')} milestone="7. April 2020 · Die Anfänge" onOpen={open}/>
         <MediaCard item={TECHNOLOGY_MEDIA.find(item=>item.id==='20220222_152218')} milestone="2022 · Die Entwicklung geht weiter" onOpen={open}/>
-        <MediaCard item={TECHNOLOGY_MEDIA.find(item=>item.id==='20220408_170059')} milestone="2022 · Ein Blick ins Innere" onOpen={open}/>
+        <MediaCard item={TECHNOLOGY_MEDIA.find(item=>item.id==='img_8234-werkstatt-2026')} milestone="2026 · Ein Blick in die Werkstatt" onOpen={open}/>
       </div>:<div className={`tech-grid${shown.length<=3?' tech-grid--highlights':''}`}>{shown.map(item=><MediaCard key={item.id} item={item} onOpen={open}/>)}</div>}
     </section>
     <footer className="tech-footer"><p>{chapter.footer || (chapter.id==='referenzen'?'Inspiration und Quellen · externe Projekte.':chapter.id==='konzepte'?'Konzeptbilder sind als Entwürfe gekennzeichnet.':'Historische Werkstattaufnahmen · der jeweilige Entwicklungsstand ist angegeben.')} <Link to="/shop">Figuren entdecken ↗</Link></p>
