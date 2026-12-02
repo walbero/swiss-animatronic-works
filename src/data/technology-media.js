@@ -3,7 +3,18 @@ import { ROBOT_REFERENCE_MEDIA, RAPTOR_RESEARCH_MEDIA } from './technology-resea
 const base = '/media/technik/';
 const video = (id, title, date, dateLabel) => ({ id, title, date, dateLabel, chapter: '2020', kind: 'video', src: `${base}${id}.mp4`, poster: `${base}${id}-poster.jpg`, credit: 'Eigene Werkstattaufnahme · früher Prototyp' });
 const photo = (id, title) => ({ id, title, date: `${id.slice(0,4)}-${id.slice(4,6)}-${id.slice(6,8)}`, chapter: '2022', kind: 'image', src: `${base}${id}.jpg`, credit: 'Eigene Werkstattaufnahme · Entwicklungsstand 2022' });
+export const FEATURED_TECHNOLOGY_FILM = {
+  id: 'film-gustav-hoegen', chapter: 'referenzen', kind: 'youtube',
+  title: 'The Robotics And Animatronics Behind Star Wars & Alien',
+  date: '2021-02-19', dateLabel: 'Filmtipp · Gustav Hoegen', label: 'Interview · Englisch',
+  youtubeId: 'HbpDhZQ7wD4', startSeconds: 1645,
+  poster: `${base}gustav-hoegen-wevolver.jpg`,
+  href: 'https://www.youtube.com/watch?v=HbpDhZQ7wD4&t=1645s',
+  credit: 'Fremdreferenz · Wevolver / Syntiant · Voice Of Innovation · 19. Februar 2021',
+  description: 'Gustav Hoegen erzählt, wie er Animatroniker wurde, wie Filmwesen für Star Wars und Alien zum Leben erwachen und welche Zukunft er für die Animatronics sieht.',
+};
 export const TECHNOLOGY_MEDIA = [
+  FEATURED_TECHNOLOGY_FILM,
   video('VID_20200407_133547', 'Die ersten Versuche am offenen Kopf', '2020-04-07', '7. April 2020'),
   video('VID_20200407_133618', 'Früher Mechaniktest – zweite Aufnahme', '2020-04-07', '7. April 2020'),
   video('VID_20200407_133634', 'Früher Mechaniktest – Detail', '2020-04-07', '7. April 2020'),
