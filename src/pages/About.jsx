@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 export default function About() {
-  const [isPlaying, setIsPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
     const previousTitle = document.title, previousLanguage = document.documentElement.lang;
     document.title = "About us · Swiss Animatronic Works";
@@ -19,7 +18,7 @@ export default function About() {
         <address><strong>Dein Ansprechpartner</strong><span>Daniel Walser · Hinwil, Schweiz</span><a href="mailto:walbero@gmx.ch">walbero@gmx.ch</a></address>
         <div className="about-actions"><Link className="shop-contact-action" to="/shop">Figuren entdecken</Link><Link to="/contact">Mit uns Kontakt aufnehmen</Link></div>
       </div>
-      <div className="about-figures about-figures--animated"><img className="about-highfive" src={isPlaying ? '/media/animationen/doktor-fokus-highfive-loop.webp' : '/media/animationen/doktor-fokus-highfive-poster.png'} alt="Professor Dr. Aron Goldhirsch und Fokus geben sich ein High Five." width="1344" height="768" decoding="async"/><button type="button" className="about-animation-toggle" onClick={() => setIsPlaying(playing => !playing)} aria-pressed={!isPlaying}>{isPlaying ? 'Animation anhalten' : 'Animation abspielen'}</button></div>
+      <div className="about-figures about-figures--animated"><picture><source media="(prefers-reduced-motion: reduce)" srcSet="/media/animationen/doktor-fokus-highfive-poster.png"/><img className="about-highfive" src="/media/animationen/doktor-fokus-highfive-10s.webp" alt="Professor Dr. Aron Goldhirsch und Fokus geben sich ein High Five." width="1344" height="768" decoding="async"/></picture></div>
     </section>
   </main>;
 }
