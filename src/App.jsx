@@ -8,6 +8,13 @@ import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import Shop from "./pages/Shop";
 import About from "./pages/About";
+import { useEffect } from "react";
+
+const businessplanUrl = "https://saw-companion-businessplan.workspace-vo-2075.chatgpt.site/businessplan";
+function BusinessplanLink() {
+  useEffect(() => { window.location.replace(businessplanUrl); }, []);
+  return <main className="subpage"><h1>Businessplan</h1><p>Der geschützte Arbeitsbereich wird geöffnet.</p><a href={businessplanUrl}>Businessplan öffnen</a></main>;
+}
 
 function LegacyCharacters() {
   const location = useLocation();
@@ -30,6 +37,7 @@ function App() {
         <Route path="/technology" element={<Technology />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/businessplan" element={<BusinessplanLink />} />
       </Routes>
     </div>
   );

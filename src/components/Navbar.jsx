@@ -35,6 +35,7 @@ export default function Navbar({ compact = false }) {
       </div>
       <NavLink to="/technology">Technology</NavLink>
       <NavLink to="/projects">Projects</NavLink>
+      <a href="https://saw-companion-businessplan.workspace-vo-2075.chatgpt.site/businessplan">Businessplan</a>
       <NavLink to="/contact">Contact</NavLink>
     </nav>
   </header>;
