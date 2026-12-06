@@ -15,6 +15,10 @@ export const FEATURED_TECHNOLOGY_FILM = {
 };
 export const TECHNOLOGY_MEDIA = [
   FEATURED_TECHNOLOGY_FILM,
+  ...[
+    ['chris-clarke-film-1', 'Chris Clarke · Film 1', '0:53'],
+    ['chris-clarke-film-2', 'Chris Clarke · Film 2', '0:36'],
+  ].map(([id,title,duration]) => ({ id, title, chapter:'impressionen', kind:'video', src:`${base}${id}.mp4`, poster:`${base}${id}-poster.jpg`, label:'Fremdaufnahme', dateLabel:`Chris Clarke · ${duration} Min.`, credit:'Fremdaufnahme · Chris Clarke. Keine eigene Arbeit von Daniel Walser oder Swiss Animatronic Works. Rechte bei den jeweiligen Urhebern und Rechteinhabern.' })),
   video('VID_20200407_133547', 'Die ersten Versuche am offenen Kopf', '2020-04-07', '7. April 2020'),
   video('VID_20200407_133618', 'Früher Mechaniktest – zweite Aufnahme', '2020-04-07', '7. April 2020'),
   video('VID_20200407_133634', 'Früher Mechaniktest – Detail', '2020-04-07', '7. April 2020'),
@@ -79,6 +83,7 @@ TECHNOLOGY_MEDIA.push(
 );
 export const TECHNOLOGY_CHAPTERS = [
   { id:'einblicke', label:'Einblicke', title:'Von der Idee zur Bewegung.', description:'Eigene Entwicklung: erste Versuche im April 2020, Formenbau und Kopfmechanik aus 2022 sowie Einblicke in die Werkstatt im November 2026.' },
+  { id:'impressionen', label:'Impressionen', title:'Impressionen', description:'Fremdaufnahmen · Chris Clarke', footer:'Fremdaufnahmen · Chris Clarke. Keine Arbeiten von Swiss Animatronic Works.' },
   { id:'2020', label:'2020 · Anfänge', title:'Am Anfang stand der Versuch.', description:'Die frühen Werkstattvideos beginnen am 7. April 2020. Sie zeigen die ersten Kopfprototypen und Versuche mit ihrer Mechanik.' },
   { id:'2022', label:'2022 · Werkstatt', title:'Formen. Bauen. Ausprobieren.', description:'Werkstattaufnahmen von Januar bis Juli 2022: Kopfmechanik, Schalen, Formenbau, Servos und Versuchsaufbauten.' },
   { id:'2026', label:'2026 · Werkstatt', title:'Ein Blick in unsere Werkstatt.', description:'Arbeitsplätze, Werkzeugwand und Materiallager: vier Werkstattaufnahmen vom 22. November 2026.', footer:'Eigene Werkstattaufnahmen · 22. November 2026.' },
