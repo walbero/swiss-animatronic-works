@@ -19,6 +19,7 @@ export const TECHNOLOGY_MEDIA = [
     ['chris-clarke-film-1', 'Chris Clarke · Film 1', '0:53'],
     ['chris-clarke-film-2', 'Chris Clarke · Film 2', '0:36'],
   ].map(([id,title,duration]) => ({ id, title, chapter:'impressionen', kind:'video', src:`${base}${id}.mp4`, poster:`${base}${id}-poster.jpg`, label:'Fremdaufnahme', dateLabel:`Chris Clarke · ${duration} Min.`, credit:'Fremdaufnahme · Chris Clarke. Keine eigene Arbeit von Daniel Walser oder Swiss Animatronic Works. Rechte bei den jeweiligen Urhebern und Rechteinhabern.' })),
+  { id:'fufu-film', title:'Fufu · Galaxus', chapter:'impressionen', kind:'video', src:`${base}fufu-film.mp4`, poster:`${base}fufu-film-poster.jpg`, label:'Fremder Werbefilm', dateLabel:'Galaxus · 3:13 Min.', statement:'«Dieser Film zeigt genau das, was ich mit meinen Puppen erreichen möchte.» — Daniel Walser', credit:'Werbefilm von Galaxus · Fremdreferenz. Keine Arbeit von Swiss Animatronic Works. Rechte verbleiben bei Galaxus und den jeweiligen Urhebern und Rechteinhabern.', href:'https://www.galaxus.ch/de/page/fertig-fufu-darum-ist-das-galaxus-stofftier-ausverkauft-44613', sourceLabel:'Galaxus über Fufu' },
   video('VID_20200407_133547', 'Die ersten Versuche am offenen Kopf', '2020-04-07', '7. April 2020'),
   video('VID_20200407_133618', 'Früher Mechaniktest – zweite Aufnahme', '2020-04-07', '7. April 2020'),
   video('VID_20200407_133634', 'Früher Mechaniktest – Detail', '2020-04-07', '7. April 2020'),
@@ -83,7 +84,7 @@ TECHNOLOGY_MEDIA.push(
 );
 export const TECHNOLOGY_CHAPTERS = [
   { id:'einblicke', label:'Einblicke', title:'Von der Idee zur Bewegung.', description:'Eigene Entwicklung: erste Versuche im April 2020, Formenbau und Kopfmechanik aus 2022 sowie Einblicke in die Werkstatt im November 2026.' },
-  { id:'impressionen', label:'Impressionen', title:'Impressionen', description:'Fremdaufnahmen · Chris Clarke', footer:'Fremdaufnahmen · Chris Clarke. Keine Arbeiten von Swiss Animatronic Works.' },
+  { id:'impressionen', label:'Impressionen', title:'Impressionen', description:'Fremde Filmaufnahmen · Chris Clarke und Galaxus', footer:'Fremdaufnahmen · Chris Clarke und Galaxus. Keine Arbeiten von Swiss Animatronic Works.' },
   { id:'2020', label:'2020 · Anfänge', title:'Am Anfang stand der Versuch.', description:'Die frühen Werkstattvideos beginnen am 7. April 2020. Sie zeigen die ersten Kopfprototypen und Versuche mit ihrer Mechanik.' },
   { id:'2022', label:'2022 · Werkstatt', title:'Formen. Bauen. Ausprobieren.', description:'Werkstattaufnahmen von Januar bis Juli 2022: Kopfmechanik, Schalen, Formenbau, Servos und Versuchsaufbauten.' },
   { id:'2026', label:'2026 · Werkstatt', title:'Ein Blick in unsere Werkstatt.', description:'Arbeitsplätze, Werkzeugwand und Materiallager: vier Werkstattaufnahmen vom 22. November 2026.', footer:'Eigene Werkstattaufnahmen · 22. November 2026.' },
