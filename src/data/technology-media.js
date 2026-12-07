@@ -18,6 +18,8 @@ export const TECHNOLOGY_MEDIA = [
   ...[
     ['chris-clarke-film-1', 'Chris Clarke · Film 1', '0:53'],
     ['chris-clarke-film-2', 'Chris Clarke · Film 2', '0:36'],
+    ['chris-clarke-film-3', 'Chris Clarke · Film 3', '0:28'],
+    ['chris-clarke-film-4', 'Chris Clarke · Film 4', '0:26'],
   ].map(([id,title,duration]) => ({ id, title, chapter:'impressionen', kind:'video', src:`${base}${id}.mp4`, poster:`${base}${id}-poster.jpg`, label:'Fremdaufnahme', dateLabel:`Chris Clarke · ${duration} Min.`, credit:'Fremdaufnahme · Chris Clarke. Keine eigene Arbeit von Daniel Walser oder Swiss Animatronic Works. Rechte bei den jeweiligen Urhebern und Rechteinhabern.' })),
   { id:'fufu-film', title:'Fufu · Galaxus', chapter:'impressionen', kind:'video', src:`${base}fufu-film.mp4`, poster:`${base}fufu-film-poster.jpg`, label:'Fremder Werbefilm', dateLabel:'Galaxus · 3:13 Min.', statement:'«Dieser Film zeigt genau das, was ich mit meinen Puppen erreichen möchte.» — Daniel Walser', credit:'Werbefilm von Galaxus · Fremdreferenz. Keine Arbeit von Swiss Animatronic Works. Rechte verbleiben bei Galaxus und den jeweiligen Urhebern und Rechteinhabern.', href:'https://www.galaxus.ch/de/page/fertig-fufu-darum-ist-das-galaxus-stofftier-ausverkauft-44613', sourceLabel:'Galaxus über Fufu' },
   video('VID_20200407_133547', 'Die ersten Versuche am offenen Kopf', '2020-04-07', '7. April 2020'),
