@@ -58,7 +58,7 @@ export default function Technology() {
   },[]);
 
   return <main className="tech-page">
-    <header className="shop-intro tech-intro"><div><p className="shop-eyebrow">Swiss Animatronic Works · Technik</p><h1>Wie Charakter<em>Bewegung bekommt.</em></h1></div><p className="shop-intro-copy">Kopfmechanik, Formenbau und Steuerung – Einblicke in die Entwicklung unserer Figuren.</p></header>
+    <header className="shop-intro tech-intro"><div><p className="shop-eyebrow">Swiss Animatronic Works · {chapter.id==='impressionen'?'Impressionen':'Technik'}</p><h1>Wie Charakter<em>Bewegung bekommt.</em></h1></div><p className="shop-intro-copy">{chapter.id==='impressionen'?'Externe Filmbeispiele zur Inspiration. Die gezeigten Figuren sind keine eigenen Produkte von Swiss Animatronic Works.':'Kopfmechanik, Formenbau und Steuerung – Einblicke in die Entwicklung unserer Figuren.'}</p></header>
     <div className="tech-tabs" role="navigation" aria-label="Technikbereiche">{TECHNOLOGY_CHAPTERS.map(item=><button type="button" key={item.id} aria-pressed={chapter.id===item.id} onClick={()=>selectChapter(item.id)}>{item.label}</button>)}</div>
     <section className="tech-collection" aria-label={chapter.label}>
       <div className="tech-collection-heading"><div><h2>{chapter.title}</h2><p>{chapter.description}</p></div>{chapter.id!=='einblicke'&&<span className="tech-count">{items.length} Einblicke</span>}</div>

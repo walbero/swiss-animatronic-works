@@ -86,7 +86,7 @@ TECHNOLOGY_MEDIA.push(
 );
 export const TECHNOLOGY_CHAPTERS = [
   { id:'einblicke', label:'Einblicke', title:'Von der Idee zur Bewegung.', description:'Eigene Entwicklung: erste Versuche im April 2020, Formenbau und Kopfmechanik aus 2022 sowie Einblicke in die Werkstatt im November 2026.' },
-  { id:'impressionen', label:'Impressionen', title:'Impressionen', description:'Fremde Filmaufnahmen · Chris Clarke und Galaxus', footer:'Fremdaufnahmen · Chris Clarke und Galaxus. Keine Arbeiten von Swiss Animatronic Works.' },
+  { id:'impressionen', label:'Impressionen', title:'Impressionen', description:'Impressionen aus Fremdprojekten · Chris Clarke und Galaxus. Die gezeigten Figuren sind keine eigenen Produkte von Swiss Animatronic Works.', footer:'Fremdaufnahmen · Chris Clarke und Galaxus. Keine eigenen Arbeiten oder Produkte von Swiss Animatronic Works.' },
   { id:'2020', label:'2020 · Anfänge', title:'Am Anfang stand der Versuch.', description:'Die frühen Werkstattvideos beginnen am 7. April 2020. Sie zeigen die ersten Kopfprototypen und Versuche mit ihrer Mechanik.' },
   { id:'2022', label:'2022 · Werkstatt', title:'Formen. Bauen. Ausprobieren.', description:'Werkstattaufnahmen von Januar bis Juli 2022: Kopfmechanik, Schalen, Formenbau, Servos und Versuchsaufbauten.' },
   { id:'2026', label:'2026 · Werkstatt', title:'Ein Blick in unsere Werkstatt.', description:'Arbeitsplätze, Werkzeugwand und Materiallager: vier Werkstattaufnahmen vom 22. November 2026.', footer:'Eigene Werkstattaufnahmen · 22. November 2026.' },
