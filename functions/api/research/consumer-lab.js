@@ -9,7 +9,16 @@ export const consumerLab = {
     subjects: 'Orkan Bärenfänger (43), Mary Severyn (73) und Jakob (14)',
     robot: 'Der Roboterhund heisst Loona; Mary nennt ihren Pflegeheimroboter Charlie.',
   },
-  rightsNotice: 'Persönlicher Recherche- und Inspirationszweck. Swiss Animatronic Works beansprucht keinerlei Rechte am Film, an Ton, Bildern, Kunstwerken oder dargestellten Figuren. Die Website lädt solche Materialien nicht hoch, kopiert sie nicht, bettet sie nicht ein und zeigt keine Vorschaubilder; sie verlinkt ausschliesslich auf Originalquellen. Keine Veröffentlichung und keine Nutzung zu Entertainment- oder Werbezwecken. Dieser Hinweis dokumentiert Zweck und Rechtezuordnung; er erteilt keine Lizenz und ersetzt keine notwendige Zustimmung.',
+  rightsNotice: 'Persönlicher Recherche- und Inspirationszweck. Swiss Animatronic Works beansprucht keinerlei Rechte an fremden Filmen, Ton, Bildern, Kunstwerken oder dargestellten Figuren. Es werden keine Medienkopien hochgeladen. Nach dem Hinweis können ausgewählte Videos über die offiziellen Player von ARTE und YouTube abgespielt werden; die Wiedergabe erfolgt beim jeweiligen Anbieter. Weitere Quellen sind direkt verlinkt. Dieser Hinweis dokumentiert Zweck und Rechtezuordnung; er erteilt keine Lizenz und stellt keine rechtliche Haftungsfreistellung dar.',
+  videos: [
+    {title:'Re: Mein Roboter und ich', creator:'ARTE · ZDF', type:'arte', src:'https://www.arte.tv/embeds/de/130406-001-A?autoplay=false&mute=0', href:'https://www.arte.tv/de/videos/130406-001-A/re-mein-roboter-und-ich/', note:'Offizieller ARTE-Player · Autoplay aus'},
+    {title:'How Star Wars Animatronics Come to Life', creator:'Gustav Hoegen · Great Big Story', type:'youtube', id:'7t4TN7L4JRk', href:'https://www.youtube.com/watch?v=7t4TN7L4JRk', note:'Originalvideo auf YouTube'},
+    {title:'The Robotics and Animatronics Behind Star Wars & Alien', creator:'Gustav Hoegen · Wevolver', type:'youtube', id:'oUKHE3pI_8g', href:'https://www.youtube.com/watch?v=oUKHE3pI_8g', note:'Originalvideo auf YouTube'},
+    {title:'Real-Life Olaf Robot & Inside Imagineering R&D', creator:'Walt Disney Imagineering', type:'youtube', id:'EoPN02bmzrE', href:'https://www.youtube.com/watch?v=EoPN02bmzrE', note:'Offizieller Disney-Kanal'},
+    {title:'Disney’s Olaf Self-Roaming Robot', creator:'Walt Disney Imagineering', type:'youtube', id:'dbjm02cvdiQ', href:'https://www.youtube.com/watch?v=dbjm02cvdiQ', note:'Offizieller Disney-Kanal'},
+    {title:'The making of the Animatronic', creator:'Gary Willett Animatronics', type:'youtube', id:'hu2Nh8zZvx0', href:'https://www.youtube.com/watch?v=hu2Nh8zZvx0', note:'Originalvideo des Erstellers'},
+    {title:'Adam Savage Brings Grogu to Life!', creator:'Adam Savage’s Tested', type:'youtube', id:'pX74MJjqB4k', href:'https://www.youtube.com/watch?v=pX74MJjqB4k', note:'Originalvideo auf Tested'}
+  ],
   position: [
     {id:'loona',name:'Loona',x:2.6,y:4.4,note:'Begleitung und Reaktion auf Berührung; ARTE erwähnt noch nicht reibungslose Kommunikation.'},
     {id:'ivy-charlie',name:'Ivy / Charlie',x:3.7,y:2.8,note:'Alltagsassistenz und Gesellschaft; qualitative Vergleichsposition.'},

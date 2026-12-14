@@ -27,12 +27,12 @@ export default function Research() {
     <header className="research-hero">
       <p className="shop-eyebrow">Swiss Animatronic Works · Recherche und Quellen</p>
       <h1>Inspiration, Studium und eigene Recherche.</h1>
-      <p>Externe Filme, Bilder und andere Werke bleiben auf ihren Originalseiten. SAW zeigt hier keine hochgeladenen Kopien, Vorschaubilder oder eingebetteten Medien.</p>
+      <p>Fremde Filme werden nicht auf SAW hochgeladen. Nach dem Rechtehinweis können ausgewählte Originalvideos über die offiziellen Player ihrer Anbieter angesehen werden.</p>
     </header>
     <section className="research-notice" aria-labelledby="research-notice-title">
       <h2 id="research-notice-title">Hinweis zu Rechten und Nutzung</h2>
-      <p>Dieser Bereich dient ausschliesslich der persönlichen Inspiration, dem Studium und der Recherche. Swiss Animatronic Works beansprucht keine Rechte an fremdem Film, Ton, Bildmaterial, Kunst oder dargestellten Figuren. Die Seite verlinkt auf Originalquellen und zeigt keine Kopien, Ausschnitte, Vorschaubilder oder Einbettungen. Die verlinkten Inhalte werden nicht von SAW veröffentlicht, beworben oder als eigene Werke ausgegeben.</p>
-      <p>Die Rechte verbleiben bei den jeweiligen Urheberinnen, Urhebern und Rechteinhabern. SAW macht sich externe Inhalte nicht zu eigen und übernimmt keine redaktionelle Verantwortung für externe Seiten. Dieser Hinweis dokumentiert Zweck und Rechtezuordnung; er erteilt keine Lizenz und stellt keine rechtliche Haftungsfreistellung dar.</p>
+      <p>Dieser Bereich dient ausschliesslich der persönlichen Inspiration, dem Studium und der Recherche. Swiss Animatronic Works beansprucht keine Rechte an fremdem Film, Ton, Bildmaterial, Kunst oder dargestellten Figuren. Es werden keine Medienkopien hochgeladen. Ausgewählte Videos werden nach dem Öffnen über die offiziellen Player von ARTE oder YouTube geladen; weitere Inhalte sind direkt mit ihren Originalquellen verlinkt.</p>
+      <p>Die Rechte verbleiben bei den jeweiligen Urheberinnen, Urhebern und Rechteinhabern. Die Wiedergabe erfolgt bei den Anbietern; dabei können Daten an ARTE oder YouTube übertragen werden. SAW macht sich externe Inhalte nicht zu eigen und übernimmt keine redaktionelle Verantwortung für externe Seiten. Dieser Hinweis dokumentiert Zweck und Rechtezuordnung; er erteilt keine Lizenz und stellt keine rechtliche Haftungsfreistellung dar.</p>
       <a href="https://www.ige.ch/de/etwas-schuetzen/urheberrecht/ein-werk-nutzen/urheberrecht-im-internet" target="_blank" rel="noreferrer">Eidgenössisches Institut für Geistiges Eigentum: Urheberrecht im Internet</a>
       {!accepted&&<button type="button" className="research-accept" disabled={loading} onClick={openResearch}>{loading?'Quellen werden geladen …':'Hinweis gelesen – persönliche Recherche öffnen'}</button>}
       {message&&<p className="research-message" role="status">{message}</p>}
