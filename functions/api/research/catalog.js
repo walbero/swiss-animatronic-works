@@ -1,4 +1,5 @@
-import { hasSession, jsonResponse } from '../../_utils/research-auth.js';
+const jsonResponse = (data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...headers}});
+import { consumerLab } from './consumer-lab.js';
 
 const yt = query => `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
 const item = (title, source, href, youtubeId) => ({ title, source, href, youtubeId });
@@ -7,7 +8,7 @@ const groups = [
   {
     title: 'Ein Blick ueber die Werkbank hinaus',
     items: [
-      item('Mein Roboter und ich - ARTE Re:', 'ARTE auf YouTube', 'https://www.youtube.com/watch?v=HWpMq8gQ4GI', 'HWpMq8gQ4GI'),
+      item('Re: Mein Roboter und ich - ARTE', 'Offizielle ARTE-Dokumentation', 'https://www.arte.tv/de/videos/130406-001-A/re-mein-roboter-und-ich/'),
       item('Gustav Hoegen: The Robotics and Animatronics Behind Star Wars & Alien', 'Wevolver / Syntiant auf YouTube', 'https://www.youtube.com/watch?v=HbpDhZQ7wD4&t=1645s', 'HbpDhZQ7wD4'),
       item('Chris Clarke - Creature Effects und Animatronics', 'YouTube-Suche', yt('Chris Clarke animatronics creature effects')),
       item('Gary Willett - Formenbau und Animatronics', 'YouTube-Suche', yt('Gary Willett Animatronics Formenbau')),
@@ -51,7 +52,8 @@ const groups = [
   },
 ];
 
-export async function onRequestGet({ request, env }) {
-  if (!await hasSession(request, env)) return jsonResponse({ error: 'Anmeldung erforderlich.' }, 401);
-  return jsonResponse({ groups });
+export async function onRequestGet({ request }) {
+  const acknowledged=(request.headers.get('cookie')||'').split(';').some(value=>value.trim()==='saw_research_notice=1');
+  if(!acknowledged)return jsonResponse({error:'Bitte zuerst den Rechte- und Nutzungshinweis bestätigen.'},403);
+  return jsonResponse({ groups, consumerLab });
 }

@@ -1,0 +1,48 @@
+export const consumerLab = {
+  film: {
+    title: 'Re: Mein Roboter und ich',
+    broadcaster: 'ARTE',
+    production: 'ZDF, Deutschland, 2026',
+    firstBroadcast: '30. November 2026, 19:40 Uhr',
+    duration: 'ARTE-Angabe: 31 Min. (rund 30 Minuten)',
+    url: 'https://www.arte.tv/de/videos/130406-001-A/re-mein-roboter-und-ich/',
+    subjects: 'Orkan Bärenfänger (43), Mary Severyn (73) und Jakob (14)',
+    robot: 'Der Roboterhund heisst Loona; Mary nennt ihren Pflegeheimroboter Charlie.',
+  },
+  rightsNotice: 'Persönlicher Recherche- und Inspirationszweck. Swiss Animatronic Works beansprucht keinerlei Rechte am Film, an Ton, Bildern, Kunstwerken oder dargestellten Figuren. Die Website lädt solche Materialien nicht hoch, kopiert sie nicht, bettet sie nicht ein und zeigt keine Vorschaubilder; sie verlinkt ausschliesslich auf Originalquellen. Keine Veröffentlichung und keine Nutzung zu Entertainment- oder Werbezwecken. Dieser Hinweis dokumentiert Zweck und Rechtezuordnung; er erteilt keine Lizenz und ersetzt keine notwendige Zustimmung.',
+  position: [
+    {id:'loona',name:'Loona',x:2.6,y:4.4,note:'Begleitung und Reaktion auf Berührung; ARTE erwähnt noch nicht reibungslose Kommunikation.'},
+    {id:'ivy-charlie',name:'Ivy / Charlie',x:3.7,y:2.8,note:'Alltagsassistenz und Gesellschaft; qualitative Vergleichsposition.'},
+    {id:'av1',name:'AV1',x:4.3,y:2.7,note:'Telepräsenz und Teilnahme am Unterricht; Beziehung über Fernkommunikation.'},
+    {id:'pepper',name:'Pepper',x:3.7,y:3.0,note:'Alltagsroboter als qualitative Referenzposition.'},
+    {id:'voice',name:'Sprachassistent',x:3.3,y:1.7,note:'Praktischer Nutzen über Sprache; geringe physische Präsenz als Hypothese.'},
+    {id:'morpho',name:'Morpho · Ziel',x:4.3,y:4.8,note:'Angestrebte Position; noch kein validiertes Serienprodukt.'},
+  ],
+  needs:[
+    ['Gesellschaft',5,5,4],['Persönliche Gespräche',5,5,3],['Eigeninitiative',5,5,2],['Individualisierung',4,5,2],['Unterhaltung',5,4,2],['Alltagshilfe',4,5,2],['Selbstständigkeit',3,5,5],['Soziale Teilhabe',3,4,5],['Fernkommunikation',2,3,5],
+  ],
+  priorities:[['Individuelle Persönlichkeit',5],['Natürliche Gesprächsführung',5],['Eigeninitiative',5],['Attraktives Charakterdesign',5],['Situationsgerechter Humor',5],['Mimik und Gestik',4],['Personalisierbarkeit',4],['Alltagserinnerungen',4],['Videotelefonie',3],['Fortbewegung auf Rädern',3],['Einfache Greiffunktionen',2],['Komplexe Greifmechanik',1],['Zweibeiniges Laufen',1]],
+  prices:[
+    {name:'Loona',currency:'EUR',amount:250,label:'Historischer Crowdfunding-Preis',basis:'Angabe im bereitgestellten Filmtranskript'},
+    {name:'Morpho',currency:'CHF',amount:1500,label:'SAW-Zielverkaufspreis',basis:'Entwicklungsziel, keine validierte Zahlungsbereitschaft'},
+    {name:'AV1 Schulavatar',currency:'EUR',amount:4000,label:'Rund EUR 4’000 laut Film',basis:'Dokumentationsangabe'},
+    {name:'Humanoider Roboter',currency:'USD',amount:5000,label:'Angebot laut Film',basis:'Dokumentationsangabe'},
+  ],
+  fx:{date:'14. Dezember 2026',eurChf:0.9306,usdPerEur:1.0754,source:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html'},
+  fields:[
+    {name:'SAW Companion',purpose:'Gesellschaft und Interaktion',role:'Primärer Markteinstieg'},
+    {name:'SAW Care',purpose:'Selbstständigkeit und Lebensqualität',role:'Potenzielles späteres Geschäftsfeld'},
+    {name:'SAW Connect',purpose:'Gesellschaftliche Teilhabe',role:'Potenzielles späteres Geschäftsfeld'},
+  ],
+  timeline:[
+    ['01:55','Gesellschaft ohne Haustierhaltung','Gesellschaft und emotionale Präsenz','Eine eigenständige Figur soll Gesellschaft ermöglichen, ohne die Verantwortung für ein Tier vorauszusetzen.','Companion'],
+    ['06:45','Emotionale Bindung ist individuell','Persönliche Passung und Vertrauen','Charakter, Ansprache und Intensität der Interaktion anpassbar machen; Bindung nicht versprechen.','Companion'],
+    ['16:44','Keine infantilisierende Kommunikation','Würde und respektvolle Ansprache','Erwachsene Sprache, wählbarer Ton und respektvoller Umgang als Gestaltungsanforderung.','Care'],
+    ['20:55','Eigeninitiative statt reiner Befehlsausführung','Selbstbestimmung und Initiative','Proaktive Impulse entwickeln, die jederzeit verständlich, abschaltbar und nicht aufdringlich sind.','Companion'],
+    ['23:33','Persönlichkeit und Widerspruch','Authentischer Charakter','Erkennbare Haltung und situationsgerechter Widerspruch erlauben, ohne Nutzer zu manipulieren.','Companion'],
+    ['24:32','Wirkung individueller Bekleidung','Selbstausdruck und Individualisierung','Bekleidung und sichtbare Varianten als optionale Personalisierung erproben.','Companion'],
+    ['25:14','Lebendigkeit statt statischem Verhalten','Ausdruck und Bewegung','Blick, Mimik, Gestik und Bewegung auf wahrnehmbare Wirkung statt maximale Achsenzahl optimieren.','Companion'],
+    ['26:07','Messbarer praktischer Nutzen im Einzelfall','Alltagshilfe und Verlässlichkeit','Konkrete Funktion je Nutzer testen und Nutzen, Bedienbarkeit sowie Fehler offen dokumentieren.','Care'],
+    ['29:18','Förderung gesellschaftlicher Teilhabe','Soziale Teilhabe und Fernkommunikation','Kontakte und Aktivitäten ausserhalb des Geräts unterstützen; soziale Wirkung mit geeigneten Studien prüfen.','Connect'],
+  ],
+};
