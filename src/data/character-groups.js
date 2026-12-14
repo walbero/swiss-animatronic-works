@@ -7,7 +7,7 @@ export const CHARACTER_GROUPS = [
   {
     id: "naturwissenschaft", label: "Naturwissenschaftliche Animatronics", title: ["Naturwissenschaftliche", "Animatronics."],
     description: "Figuren aus Natur und Geschichte. Entdecke unsere Charaktervorschauen für Ausstellungen und Begegnungen.",
-    teaser: "Natur und Geschichte erlebbar machen.", preview: "velociraptor",
+    teaser: "Natur und Geschichte erlebbar machen.", preview: "cromagnon",
   },
   {
     id: "buesten", label: "Büsten", title: ["Büsten.", "Köpfe mit Charakter."],

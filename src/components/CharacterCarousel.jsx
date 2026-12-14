@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import robot160 from "../assets/shop/roboterpuppe-160-cm-freigestellt.png";
 import brillenmann from "../assets/shop/character-host-cutout.png";
 import cromagnon from "../assets/images/cromagnon-standing.png";
-import velociraptor from "../assets/images/velociraptor.png";
 import fokus from "../assets/images/fokus.png";
 import portraitBounds from "../data/carousel-portrait-bounds.json";
 
@@ -26,12 +25,6 @@ const characters = [
     title: "Cromagnon",
     image: cromagnon,
     link: "/shop/naturwissenschaft?figur=cromagnon",
-  },
-  {
-    id: "velociraptor",
-    title: "Velociraptor",
-    image: velociraptor,
-    link: "/shop/naturwissenschaft?figur=velociraptor",
   },
   {
     id: "fokus",

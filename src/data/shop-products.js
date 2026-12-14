@@ -26,7 +26,6 @@ import chrome from "../assets/shop/chrom-morpho-reference.png";
 import chromeCutout from "../assets/shop/chrom-morpho-cutout.png";
 import robot160 from "../assets/shop/roboterpuppe-160-cm-freigestellt.png";
 import cromagnon from "../assets/images/Cromagnonmensch.png";
-import velociraptor from "../assets/images/velociraptor.png";
 
 // Transparent portraits are separate assets. The original designboards stay unchanged.
 // Descriptive labels stand in for character names the user has not provided.
@@ -63,8 +62,6 @@ export const SHOP_PRODUCTS = [
     status: "Chromversion geplant", previewNote: "Geplante Chromversion des gezeigten Roboters. Vorschau ohne interaktive Konfiguration." },
   { id: "cromagnon", name: "Cromagnon", group: "naturwissenschaft", category: "Naturgeschichte", type: "Naturhistorische Figur",
     description: "Eine Begegnung mit der Vergangenheit.", image: cromagnon, portrait: cromagnon },
-  { id: "velociraptor", name: "Velociraptor", group: "naturwissenschaft", category: "Naturgeschichte", type: "Naturhistorische Figur",
-    description: "Ein Blick in die Urzeit.", image: velociraptor, portrait: velociraptor },
   { id: "roboterpuppe-160", name: "Roboterpuppe 160 cm", group: "160-cm-roboter", category: "Robotik", type: "Grosse Roboterpuppe · 1,60 m",
     description: "Einblick in die Alukonstruktion unserer grossen Roboterpuppe.", image: robot160, portrait: robot160, previewImage: robot160,
     status: "In Entwicklung", previewNote: "Innenkonstruktion aus dem eigenen Modell «Girlrobot 241128», ohne äussere Körperhülle. Aluminiumdarstellung als Materialstudie; die Roboterpuppe befindet sich in Entwicklung." },

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { FEATURED_TECHNOLOGY_FILM, TECHNOLOGY_CHAPTERS, TECHNOLOGY_MEDIA } from '../data/technology-media';
+import { TECHNOLOGY_CHAPTERS, TECHNOLOGY_MEDIA } from '../data/technology-media';
 import './Shop.css';
 import './Technology.css';
 
@@ -50,11 +50,10 @@ export default function Technology() {
   },[]);
 
   return <main className="tech-page">
-    <header className="shop-intro tech-intro"><div><p className="shop-eyebrow">Swiss Animatronic Works · {chapter.id==='impressionen'?'Impressionen':'Technik'}</p><h1>Wie Charakter<em>Bewegung bekommt.</em></h1></div><p className="shop-intro-copy">{chapter.id==='impressionen'?'Externe Filmbeispiele zur Inspiration. Die gezeigten Figuren sind keine eigenen Produkte von Swiss Animatronic Works.':'Kopfmechanik, Formenbau und Steuerung – Einblicke in die Entwicklung unserer Figuren.'}</p></header>
-    <div className="tech-tabs" role="navigation" aria-label="Technikbereiche">{TECHNOLOGY_CHAPTERS.map(item=><button type="button" key={item.id} aria-pressed={chapter.id===item.id} onClick={()=>selectChapter(item.id)}>{item.label}</button>)}</div>
+    <header className="shop-intro tech-intro"><div><p className="shop-eyebrow">Swiss Animatronic Works - Technik</p><h1>Wie Charakter<em>Bewegung bekommt.</em></h1></div><p className="shop-intro-copy">Eigene Kopfmechanik, Formenbau und Steuerung - Einblicke in die Entwicklung unserer Figuren.</p></header>
+    <div className="tech-tabs" role="navigation" aria-label="Technikbereiche">{TECHNOLOGY_CHAPTERS.map(item=><button type="button" key={item.id} aria-pressed={chapter.id===item.id} onClick={()=>selectChapter(item.id)}>{item.label}</button>)}<Link className="tech-protected-tab" to="/eigene-recherche">Eigene Recherche - geschuetzt</Link></div>
     <section className="tech-collection" aria-label={chapter.label}>
       <div className="tech-collection-heading"><div><h2>{chapter.title}</h2><p>{chapter.description}</p></div>{chapter.id!=='einblicke'&&<span className="tech-count">{items.length} Einblicke</span>}</div>
-      {chapter.id==='einblicke'&&<article className="tech-featured-film" aria-labelledby="tech-featured-title"><a className="tech-featured-link" href={FEATURED_TECHNOLOGY_FILM.href} target="_blank" rel="noopener noreferrer" aria-label="Gustav-Hoegen-Video auf YouTube ansehen"><div className="tech-featured-link-preview"><FilmIcon/><span className="tech-play" aria-hidden="true">&#9654;</span><span className="tech-kind">YouTube</span></div><span>Auf YouTube ansehen &#8599;</span></a><div className="tech-featured-copy"><p className="shop-eyebrow">Besonderer Filmtipp · Gustav Hoegen</p><h2 id="tech-featured-title">Die Kunst, Filmwesen zum Leben zu erwecken.</h2><p>{FEATURED_TECHNOLOGY_FILM.description}</p><p className="tech-featured-source">Quelle: <a href={FEATURED_TECHNOLOGY_FILM.href} target="_blank" rel="noreferrer">{FEATURED_TECHNOLOGY_FILM.title}</a> · Wevolver / Syntiant · 19. Februar 2021 · Englisch</p></div></article>}
       {chapter.id==='einblicke'?<div className="tech-grid tech-grid--highlights">
         <MediaCard item={TECHNOLOGY_MEDIA.find(item=>item.id==='VID_20200407_133547')} milestone="7. April 2020 · Die Anfänge" onOpen={open}/>
         <MediaCard item={TECHNOLOGY_MEDIA.find(item=>item.id==='20220222_152218')} milestone="2022 · Die Entwicklung geht weiter" onOpen={open}/>

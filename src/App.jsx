@@ -8,6 +8,7 @@ import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import Shop from "./pages/Shop";
 import About from "./pages/About";
+import Research from "./pages/Research";
 import { useEffect } from "react";
 
 const businessplanUrl = "https://saw-companion-businessplan.workspace-vo-2075.chatgpt.site/businessplan";
@@ -35,6 +36,7 @@ function App() {
         <Route path="/shop" element={<Shop key={pathname} />} />
         <Route path="/shop/:group" element={<Shop key={pathname} />} />
         <Route path="/technology" element={<Technology />} />
+        <Route path="/eigene-recherche" element={<Research />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/businessplan" element={<BusinessplanLink />} />
