@@ -15,6 +15,7 @@ export const consumerLab = {
     {title:'How Star Wars Animatronics Come to Life', creator:'Gustav Hoegen · Great Big Story', type:'youtube', id:'7t4TN7L4JRk', href:'https://www.youtube.com/watch?v=7t4TN7L4JRk', note:'Originalvideo auf YouTube'},
     {title:'The Robotics and Animatronics Behind Star Wars & Alien', creator:'Gustav Hoegen · Wevolver', type:'youtube', id:'oUKHE3pI_8g', href:'https://www.youtube.com/watch?v=oUKHE3pI_8g', note:'Originalvideo auf YouTube'},
     {title:'Wie ich einem 3D-gedruckten Roboter beibringe, einen Stoß zu überleben', creator:'Asteris Robotics', type:'youtube', id:'qnhWrlxMPYk', href:'https://www.youtube.com/watch?v=qnhWrlxMPYk', note:'Originalvideo auf YouTube'},
+    {title:'Amazing Animatronics by John Nolan', creator:'John Nolan · Upload: Paul Strauss', type:'youtube', id:'HyNh3AXegxw', href:'https://www.youtube.com/watch?v=HyNh3AXegxw', note:'Originalvideo auf YouTube'},
     {title:'Real-Life Olaf Robot & Inside Imagineering R&D', creator:'Walt Disney Imagineering', type:'youtube', id:'EoPN02bmzrE', href:'https://www.youtube.com/watch?v=EoPN02bmzrE', note:'Offizieller Disney-Kanal'},
     {title:'Disney’s Olaf Self-Roaming Robot', creator:'Walt Disney Imagineering', type:'youtube', id:'dbjm02cvdiQ', href:'https://www.youtube.com/watch?v=dbjm02cvdiQ', note:'Offizieller Disney-Kanal'},
     {title:'The making of the Animatronic', creator:'Gary Willett Animatronics', type:'youtube', id:'hu2Nh8zZvx0', href:'https://www.youtube.com/watch?v=hu2Nh8zZvx0', note:'Originalvideo des Erstellers'},
