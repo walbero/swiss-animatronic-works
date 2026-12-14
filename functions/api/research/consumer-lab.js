@@ -11,7 +11,7 @@ export const consumerLab = {
   },
   rightsNotice: 'Persönlicher Recherche- und Inspirationszweck. Swiss Animatronic Works beansprucht keinerlei Rechte an fremden Filmen, Ton, Bildern, Kunstwerken oder dargestellten Figuren. Es werden keine Medienkopien hochgeladen. Nach dem Hinweis können ausgewählte Videos über die offiziellen Player von ARTE und YouTube abgespielt werden; die Wiedergabe erfolgt beim jeweiligen Anbieter. Weitere Quellen sind direkt verlinkt. Dieser Hinweis dokumentiert Zweck und Rechtezuordnung; er erteilt keine Lizenz und stellt keine rechtliche Haftungsfreistellung dar.',
   videos: [
-    {title:'Re: Mein Roboter und ich', creator:'ARTE · ZDF', type:'arte', src:'https://www.arte.tv/embeds/de/130406-001-A?autoplay=false&mute=0', href:'https://www.arte.tv/de/videos/130406-001-A/re-mein-roboter-und-ich/', note:'Offizieller ARTE-Player · Autoplay aus'},
+    {title:'Re: Mein Roboter und ich', creator:'ARTE · ZDF', type:'link', href:'https://www.arte.tv/de/videos/130406-001-A/re-mein-roboter-und-ich/', note:'Auf der ARTE-Originalseite ansehen'},
     {title:'How Star Wars Animatronics Come to Life', creator:'Gustav Hoegen · Great Big Story', type:'youtube', id:'7t4TN7L4JRk', href:'https://www.youtube.com/watch?v=7t4TN7L4JRk', note:'Originalvideo auf YouTube'},
     {title:'The Robotics and Animatronics Behind Star Wars & Alien', creator:'Gustav Hoegen · Wevolver', type:'youtube', id:'oUKHE3pI_8g', href:'https://www.youtube.com/watch?v=oUKHE3pI_8g', note:'Originalvideo auf YouTube'},
     {title:'Wie ich einem 3D-gedruckten Roboter beibringe, einen Stoß zu überleben', creator:'Asteris Robotics', type:'youtube', id:'qnhWrlxMPYk', href:'https://www.youtube.com/watch?v=qnhWrlxMPYk', note:'Originalvideo auf YouTube'},
