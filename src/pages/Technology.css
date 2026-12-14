@@ -91,3 +91,13 @@
   .tech-featured-copy h2 { font-size: 25px; }
   .tech-youtube-detail { padding: 10px; }
 }
+
+
+/* External videos open on YouTube; these cards use an original neutral preview instead of copied frames. */
+.tech-card--link { color: inherit; text-decoration: none; }
+.tech-card--link:hover { border-color: var(--shop-gold-light); }
+.tech-card--link:focus-visible, .tech-featured-link:focus-visible { outline: 3px solid var(--shop-gold-light); outline-offset: 3px; }
+.tech-featured-link { display: flex; min-width: 0; flex-direction: column; gap: 8px; color: var(--shop-gold-light); text-decoration: none; font-size: 14px; }
+.tech-featured-link-preview { position: relative; display: grid; min-height: 160px; place-items: center; overflow: hidden; border: 1px solid #ffffff24; border-radius: 8px; background: radial-gradient(ellipse at center, #38413a 0%, #151b18 58%, #090d0b 100%); }
+.tech-featured-link-preview .tech-film-icon { width: 76px; height: 58px; }
+.tech-featured-link-preview .tech-play { position: absolute; }

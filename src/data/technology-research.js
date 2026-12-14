@@ -1,17 +1,18 @@
 const base = '/media/technik/';
-const robotVideo = (id, title, credit, href) => ({ id, title, chapter:'robotik-videos', kind:'video', src:base+id+'.mp4', poster:base+id+'-poster.jpg', dateLabel:'Fremdreferenz · Robotik', label:'Referenzvideo', credit:'Fremdreferenz · '+credit, href });
+const youtubeSearch = query => `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+const robotVideo = (id, title, credit, query, href) => ({ id, title, chapter: 'robotik-videos', kind: 'link', label: 'YouTube', credit: 'Fremdreferenz - ' + credit, href: href || youtubeSearch(query), sourceLabel: href ? 'Auf YouTube ansehen' : 'YouTube-Suche' });
 
 export const ROBOT_REFERENCE_MEDIA = [
-  robotVideo('referenz-robot-gaze','Ein lebendiger Blick','Disney Research · Realistic and Interactive Robot Gaze','https://la.disneyresearch.com/publication/realistic-and-interactive-robot-gaze/'),
-  robotVideo('referenz-robot-learning','Wie Roboter Bewegungen lernen','60 Minutes · Bildschirmaufnahme eines Facebook-Videos'),
-  robotVideo('referenz-humanoid-demonstration','Humanoider Roboter auf der Bühne','Facebook · Aufnahme einer öffentlichen Robotikvorführung'),
-  robotVideo('referenz-humanoid-motion','Bewegung als Vorbild','Space and Technology · Social-Media-Video'),
-  robotVideo('referenz-face-mechanism','Blick in eine Gesichtsmechanik','Will Cogley · Patent law is so confusing!','https://www.youtube.com/watch?v=nE8npW5I9F4'),
-  robotVideo('referenz-iron-mechanism','IRON – Blick unter die Oberfläche','Xrobohub · Video über XPeng IRON'),
-  robotVideo('referenz-humanoid-faces','Gesichter und Körper in der Robotik','Smart Ai Future · Social-Media-Montage'),
-  robotVideo('referenz-modular-faces','Austauschbare Gesichter','Realbotix · Modular Faces','https://www.realbotix.com/gallery'),
-  robotVideo('referenz-realbotix-robots','Realbotix – Figuren und Bauformen','Realbotix · Bildschirmaufnahme der Herstellerseite','https://www.realbotix.com/gallery'),
-  robotVideo('referenz-robot-face-reveal','Von der Gesichtsmaske zur Mechanik','AIBrainBeastExplorer · Social-Media-Video'),
+  robotVideo('referenz-robot-gaze', 'Ein lebendiger Blick', 'Disney Research - Realistic and Interactive Robot Gaze', 'Disney Research Realistic and Interactive Robot Gaze'),
+  robotVideo('referenz-robot-learning', 'Wie Roboter Bewegungen lernen', '60 Minutes - oeffentliche Robotikreferenz', '60 Minutes robot movements learning humanoid robot'),
+  robotVideo('referenz-humanoid-demonstration', 'Humanoider Roboter auf der Buehne', 'oeffentliche Robotikvorfuehrung', 'humanoid robot stage demonstration'),
+  robotVideo('referenz-humanoid-motion', 'Bewegung als Vorbild', 'Space and Technology - Social-Media-Video', 'Space and Technology humanoid robot movement'),
+  robotVideo('referenz-face-mechanism', 'Blick in eine Gesichtsmechanik', 'Will Cogley - Patent law is so confusing!', 'Will Cogley Patent law is so confusing', 'https://www.youtube.com/watch?v=nE8npW5I9F4'),
+  robotVideo('referenz-iron-mechanism', 'IRON - Blick unter die Oberflaeche', 'Xrobohub - Video ueber XPeng IRON', 'Xrobohub XPeng IRON robot'),
+  robotVideo('referenz-humanoid-faces', 'Gesichter und Koerper in der Robotik', 'Smart Ai Future - Social-Media-Montage', 'Smart Ai Future robot faces humanoid'),
+  robotVideo('referenz-modular-faces', 'Austauschbare Gesichter', 'Realbotix - Modular Faces', 'Realbotix Modular Faces robot'),
+  robotVideo('referenz-realbotix-robots', 'Realbotix - Figuren und Bauformen', 'Realbotix - Herstellerreferenz', 'Realbotix robots humanoid'),
+  robotVideo('referenz-robot-face-reveal', 'Von der Gesichtsmaske zur Mechanik', 'AIBrainBeastExplorer - Social-Media-Video', 'AIBrainBeastExplorer robot face mechanism'),
 ];
 
 const research = (id, file, title, label, credit, href, license, licenseHref) => ({ id:'raptor-'+id, chapter:'velociraptor', kind:'image', src:base+'raptor-'+file, title, label, dateLabel:'Recherche · '+label, credit, href, license, licenseHref });
@@ -21,7 +22,7 @@ export const RAPTOR_RESEARCH_MEDIA = [
   research('mechanik-1','mechanik-1.jpg','Anlenkung und Zylinder','Mechanikreferenz','Fremdreferenz · bereitgestellter Ausschnitt einer Mechanikaufnahme'),
   research('schadel-velociraptor','schadel-velociraptor.jpg','Velociraptor – Schädelstudie','Anatomie','Fremdreferenz · Foto: Kabacchi · bereitgestellter Bildausschnitt','https://www.dinodata.de/animals/dinosaurs/pages_v/velociraptor.php'),
   research('konzept-2','konzept-2.png','Alternative mit ausgeprägtem Federkleid','Konzeptbild','Konzeptvisualisierung · Recherche zum Projekt Velociraptor; keine Aufnahme eines fertigen Animatronics'),
-  { id:'raptor-dino-film', chapter:'velociraptor', kind:'video', src:base+'raptor-dino.mp4', poster:base+'raptor-dino-poster.jpg', title:'Raptor – bewegliche Innenkonstruktion', label:'Referenzvideo', dateLabel:'Recherche · Bewegung', credit:'Fremdreferenz · Animatronics Fans Everywhere! / Jerry Huang · Dinosaur Internal Skeleton Structure' },
+  { id:'raptor-dino-film', chapter:'velociraptor', kind:'link', title:'Raptor - bewegliche Innenkonstruktion', label:'YouTube', dateLabel:'Recherche - Bewegung', credit:'Fremdreferenz - Animatronics Fans Everywhere! / Jerry Huang - Dinosaur Internal Skeleton Structure', href:youtubeSearch('Animatronics Fans Everywhere Jerry Huang Dinosaur Internal Skeleton Structure'), sourceLabel:'YouTube-Suche' },
   research('darstellungen','darstellungen.jpg','Velociraptor-Darstellungen im Wandel','Bildreferenz','Fremdreferenz · Velociraptor Through the Decades · bereitgestelltes Recherchebild'),
   research('groessenvergleich','groessenvergleich.webp','Grössenvergleich und Körperhaltung','Anatomie','Fremdreferenz · Dinodata.de · Quellenmarkierung und CC-BY-Hinweis im Bild erhalten','https://www.dinodata.de/animals/dinosaurs/pages_v/velociraptor.php'),
   research('laufstudie','laufstudie.jpg','Illustration einer Laufhaltung','Bildreferenz','Fremdreferenz · Alamy · Bild-ID 2DA3AA9 · Wasserzeichen unverändert erhalten'),
