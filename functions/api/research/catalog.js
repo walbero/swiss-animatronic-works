@@ -44,6 +44,7 @@ const groups = [
     title: 'Velociraptor, Zylinder und Innenkonstruktion',
     items: [
       item('Raptor - bewegliche Innenkonstruktion', 'YouTube-Suche', yt('Animatronics Fans Everywhere Jerry Huang Dinosaur Internal Skeleton Structure')),
+      item('Jurassic World: Building the Apatosaurus', 'Legacy Effects auf YouTube', 'https://www.youtube.com/watch?v=jfcqQf61S-k', 'jfcqQf61S-k'),
       item('Zylinder und Anlenkung fuer einen Animatronic-Raptor', 'YouTube-Suche', yt('animatronic dinosaur cylinder actuator linkage mechanism')),
       item('Velociraptor im Groessenvergleich', 'Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Vraptor_Scale.svg'),
       item('Velociraptor - Anatomie und Skelett', 'Dinodata', 'https://www.dinodata.de/animals/dinosaurs/pages_v/velociraptor.php'),
