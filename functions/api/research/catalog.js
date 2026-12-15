@@ -26,6 +26,7 @@ const groups = [
     items: [
       item('Interactive and Realistic Robot Gaze', 'Disney Research - YouTube-Suche', yt('Disney Research Interactive and Realistic Robot Gaze')),
       item('Wie Roboter Bewegung lernen', '60 Minutes - YouTube-Suche', yt('60 Minutes how robots learn movement humanoid robot')),
+      item('The Story Behind Mona - Christoph Kohstall / Kind Humanoid', 'Originalvideo auf YouTube', 'https://www.youtube.com/watch?v=z0w7haUsl7M', 'z0w7haUsl7M'),
       item('Roboter auf der Buehne', 'YouTube-Suche', yt('humanoid robot stage performance demonstration')),
       item('Bewegung als Vorbild', 'Space and Technology - YouTube-Suche', yt('Space and Technology robot movement reference')),
     ],
