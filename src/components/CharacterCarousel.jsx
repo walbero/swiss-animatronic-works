@@ -68,7 +68,6 @@ function CharacterCarousel() {
           const depth = (Math.cos(angle) + 1) / 2;
 
           const scale = 0.55 + depth * 0.75;
-          const opacity = 0.35 + depth * 0.65;
           const bounds = portraitBounds[character.id];
 
           return (
@@ -86,7 +85,7 @@ function CharacterCarousel() {
                 x,
                 y,
                 scale,
-                opacity,
+                opacity: 1,
                 zIndex: Math.round(depth * 100),
               }}
             >
