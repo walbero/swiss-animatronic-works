@@ -86,7 +86,7 @@ function CharacterCarousel() {
                 y,
                 scale,
                 opacity: 1,
-                zIndex: Math.round(depth * 100),
+                zIndex: 200 + Math.round(depth * 100),
               }}
             >
               <div className="circle-portrait" style={{ width: `${portraitHeight * bounds.w / bounds.h}px` }}>
