@@ -10,6 +10,8 @@ const groups = [
     items: [
       item('Re: Mein Roboter und ich - ARTE', 'Offizielle ARTE-Dokumentation', 'https://www.arte.tv/de/videos/130406-001-A/re-mein-roboter-und-ich/'),
       item('Gustav Hoegen: The Robotics and Animatronics Behind Star Wars & Alien', 'Wevolver / Syntiant auf YouTube', 'https://www.youtube.com/watch?v=HbpDhZQ7wD4&t=1645s', 'HbpDhZQ7wD4'),
+      item('Gustav Hoegen: Animatronics Showreel 2020', 'Gustav Hoegen / Biomimic Studio auf YouTube', 'https://www.youtube.com/watch?v=TLFxlOaKtUE', 'TLFxlOaKtUE'),
+      item('Chris Clarke Hi Res Showreel Pt2', 'Chris Clarke auf YouTube', 'https://www.youtube.com/watch?v=6yHYJ2BWWxE', '6yHYJ2BWWxE'),
       item('Chris Clarke - Creature Effects und Animatronics', 'YouTube-Suche', yt('Chris Clarke animatronics creature effects')),
       item('Gary Willett - Formenbau und Animatronics', 'YouTube-Suche', yt('Gary Willett Animatronics Formenbau')),
       item('Amodino China - Dinosaurier-Animatronics', 'YouTube-Suche', yt('Amodino China animatronic dinosaur')),
