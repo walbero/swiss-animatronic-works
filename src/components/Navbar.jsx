@@ -24,6 +24,7 @@ export default function Navbar({ compact = false }) {
     <nav aria-label="Hauptnavigation">
       <Link to="/">Home</Link>
       <NavLink to="/about">About us</NavLink>
+      <NavLink to="/motivation">Meine Motivation</NavLink>
       <div className="nav-characters" ref={menu} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenLocation(null); }} onKeyDown={event => { if (event.key === "Escape") { setOpenLocation(null); menu.current.querySelector(".characters-toggle").focus(); } }}>
         <NavLink to="/shop">Webshop</NavLink>
         <button type="button" className="characters-toggle" aria-label="Figurengruppen anzeigen" aria-expanded={open} aria-controls="characters-submenu" onClick={() => setOpenLocation(open ? null : location.key)}>

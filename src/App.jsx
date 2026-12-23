@@ -8,6 +8,7 @@ import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import Shop from "./pages/Shop";
 import About from "./pages/About";
+import Motivation from "./pages/Motivation";
 import Research from "./pages/Research";
 import { useEffect } from "react";
 
@@ -26,13 +27,14 @@ function App() {
   const pathname = useLocation().pathname;
   const isHome = pathname === "/";
   return (
-    <div className={isHome ? "home-shell" : "shop-shell"}>
+    <div className={isHome ? "home-shell" : pathname === "/motivation" ? "shop-shell motivation-shell" : "shop-shell"}>
       <Navbar compact />
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/characters/*" element={<LegacyCharacters />} />
         <Route path="/about" element={<About />} />
+        <Route path="/motivation" element={<Motivation />} />
         <Route path="/shop" element={<Shop key={pathname} />} />
         <Route path="/shop/:group" element={<Shop key={pathname} />} />
         <Route path="/technology" element={<Technology />} />
