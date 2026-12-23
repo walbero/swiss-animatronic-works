@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import morpho from '../assets/shop/chrom-morpho-cutout.png';
+import signature from '../assets/signature/daniel-walser-white.svg';
 import './Shop.css';
 import './Motivation.css';
 
@@ -76,8 +77,8 @@ export default function Motivation() {
 
       <footer className="motivation-signoff" aria-label="Persönlicher Abschluss und Unterschrift">
         <p className="motivation-eyebrow">Persönlich verantwortlich</p>
-        <div className="motivation-signature-space" aria-label="Platz für Daniel Walsers persönliche Unterschrift">
-          <span>Meine persönliche Unterschrift folgt.</span>
+        <div className="motivation-signature-space">
+          <img className="motivation-signature" src={signature} alt="Persönliche Unterschrift von Daniel Walser" width="2486" height="414"/>
         </div>
         <p className="motivation-author">Daniel Walser</p>
         <p>Swiss Animatronic Works · Hinwil, Schweiz</p>
