@@ -56,6 +56,15 @@ export default function Motivation() {
         </div>
       </section>
 
+      <section className="motivation-section">
+        <p className="motivation-section-label">Eigene Werkzeuge</p>
+        <div>
+          <h2>Auch die Werkzeuge gestalte ich selbst.</h2>
+          <p>Zu dieser Arbeit gehört für mich auch die Entwicklung eigener Software. Mit dem SAW Builder, der Virtuellen Werkstatt und dem geplanten SAW FaceLab mit Secondface möchte ich Gestaltung, Konstruktion und Erprobung enger miteinander verbinden. Die Programme entstehen aus meinen Ideen und den Fragen, die sich bei der Arbeit an meinen Figuren stellen – mit KI-Unterstützung in der Umsetzung.</p>
+          <p><Link className="motivation-software-link" to="/software">Meine Softwareprojekte kennenlernen</Link></p>
+        </div>
+      </section>
+
       <blockquote className="motivation-pullquote">
         <p>Ich möchte noch viele dieser kleinen Strolche erschaffen.</p>
       </blockquote>

@@ -10,6 +10,7 @@ import Shop from "./pages/Shop";
 import About from "./pages/About";
 import Motivation from "./pages/Motivation";
 import Research from "./pages/Research";
+import Software from "./pages/Software";
 import { useEffect } from "react";
 
 const businessplanUrl = "https://saw-companion-businessplan.workspace-vo-2075.chatgpt.site/businessplan";
@@ -27,7 +28,7 @@ function App() {
   const pathname = useLocation().pathname;
   const isHome = pathname === "/";
   return (
-    <div className={isHome ? "home-shell" : pathname === "/motivation" ? "shop-shell motivation-shell" : "shop-shell"}>
+    <div className={isHome ? "home-shell" : pathname === "/motivation" ? "shop-shell motivation-shell" : pathname === "/software" ? "shop-shell software-shell" : "shop-shell"}>
       <Navbar compact />
 
       <Routes>
@@ -38,6 +39,7 @@ function App() {
         <Route path="/shop" element={<Shop key={pathname} />} />
         <Route path="/shop/:group" element={<Shop key={pathname} />} />
         <Route path="/technology" element={<Technology />} />
+        <Route path="/software" element={<Software />} />
         <Route path="/eigene-recherche" element={<Research />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
