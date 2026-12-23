@@ -8,6 +8,22 @@
 .software-hero-layout h1{font-size:clamp(42px,4.5vw,62px);margin-bottom:24px}
 .software-hero-layout>div>p{font-size:18px;line-height:1.75;color:#d8ded7;margin-bottom:22px}
 .software-hero-layout>div>a{font-size:16px;line-height:1.6;color:#f3d58e;text-decoration:underline;text-underline-offset:5px}
+.software-hero-layout>div>.software-films-link{display:table;margin:0 0 18px;padding:11px 16px;border:1px solid #d6b37088;border-radius:6px;background:#14271ed9;text-decoration:none}
+.software-recordings{scroll-margin-top:24px;margin:0 0 66px;padding:0 0 44px;border-bottom:1px solid #b2986655}
+.software-recordings h2{font:400 clamp(32px,3.6vw,46px)/1.2 Georgia,serif;color:#f4ead4;margin:0 0 18px}
+.software-recordings-intro{font-size:17px;line-height:1.75;color:#cbd5ca;max-width:72ch;margin-bottom:32px}
+.software-recordings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.software-recordings-grid>article{min-width:0}
+.software-recording-type{font-size:14px;line-height:1.5;color:#c3ceb9;margin:0 0 10px}
+.software-recordings-grid h3{font:400 25px/1.3 Georgia,serif;color:#f3d58e;min-height:66px;margin:0 0 18px}
+.software-recordings-grid .software-media{margin-bottom:0}
+.software-media--video>button{cursor:pointer}
+.software-media--video>button>img{aspect-ratio:16/10;object-fit:contain}
+.software-play-icon{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 10px #0009)}
+.software-play-icon circle{fill:#08160ede;stroke:#f3d58e;stroke-width:1.5}
+.software-play-icon path{fill:#f3d58e;stroke:none}
+@media(max-width:1000px){.software-recordings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.software-recordings-grid h3{min-height:0}}
+@media(max-width:620px){.software-recordings{margin-bottom:42px;padding-bottom:34px}.software-recordings-grid{grid-template-columns:minmax(0,1fr);gap:28px}.software-recordings h2{font-size:34px}.software-recordings-grid h3{margin-bottom:14px}.software-recordings-intro{font-size:16px}}
 .software-media{min-width:0;margin:0 0 32px;border:1px solid #cbb17a66;border-radius:14px;padding:12px;background:#080f0de8;overflow:hidden}
 .software-media>button{display:block;position:relative;width:100%;padding:0;color:#f8f1dc;border:0;background:#080f0d;border-radius:6px;overflow:hidden;cursor:zoom-in}
 .software-media>button>img,.software-media>button>video{display:block;width:100%;height:auto;max-height:680px;object-fit:contain}

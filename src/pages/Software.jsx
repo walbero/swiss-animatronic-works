@@ -10,9 +10,19 @@ const PROJECT_MEDIA = {
   facelab: { title: 'SAW FaceLab · Secondface', src: '/media/software/saw-facelab-secondface-konzept.png', alt: 'KI-Konzeptillustration: Silikongesicht mit innerer Topografie, eine getrennte mechanische Unterschale und ein separates Formelement', caption: 'KI-Konzeptillustration · Silikonhaut, innere Topografie und separate Mechanik. Das interaktive Schema darunter erklärt den Aufbau.' },
 };
 
+const SOFTWARE_VIDEOS = [
+  { id: 'vision-tracker', kind: 'video', title: 'SAW Vision Tracker', src: '/media/software/videos/saw-vision-tracker.mp4', poster: '/media/software/videos/saw-vision-tracker-poster.jpg', alt: 'Bildschirmaufnahme des SAW Vision Trackers mit Kamerabild und dreidimensionaler Kopfmechanik', typeLabel: 'Bildschirmaufnahme · 1:27', caption: 'Gesichtserfassung im Kamerabild und die 3D-Referenz einer Kopfmechanik. Gezeigt wird der Modus mit virtuellen Servos.' },
+  { id: 'animatronic-builder', kind: 'video', title: 'Swiss Animatronic Builder', src: '/media/software/videos/swiss-animatronic-builder.mp4', poster: '/media/software/videos/swiss-animatronic-builder-poster.jpg', alt: 'Bildschirmaufnahme des Swiss Animatronic Builders mit einer dreidimensionalen Drachenfigur und Konstruktionswerkzeugen', typeLabel: 'Bildschirmaufnahme · 5:46', caption: 'Ein Rundgang durch den vorhandenen Entwicklungsstand: Konstruktion, Werkstatt-Assistent und Animationstest.' },
+  { id: 'sawservo', kind: 'video', title: 'Puppe SAWServo', src: '/media/software/videos/puppe-sawservo.mp4', poster: '/media/software/videos/puppe-sawservo-poster.jpg', alt: 'Reale animatronische Puppe auf einem Arbeitstisch vor dem digitalen Figurenmodell auf dem Bildschirm', typeLabel: 'Praxistest · 1:27', caption: 'Figurenbewegungen am realen Aufbau. Im Hintergrund ist das digitale Modell auf dem Bildschirm zu sehen.' },
+];
+
 function SoftwareMedia({ item, onOpen, priority = false }) {
   const isVideo = item.kind === 'video';
-  return <figure className="software-media"><button type="button" onClick={() => onOpen(item)} aria-label={item.title + (isVideo ? ' abspielen' : ' vergrössern')}>{isVideo ? <video src={item.src} poster={item.poster} muted playsInline preload="metadata" aria-hidden="true"/> : <img src={item.src} alt={item.alt} width="1536" height="1024" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'}/>}<span>{isVideo ? 'Screenaufnahme abspielen' : 'Bild vergrössern'}</span></button><figcaption>{item.caption}</figcaption></figure>;
+  return <figure className={'software-media' + (isVideo ? ' software-media--video' : '')}><button type="button" onClick={() => onOpen(item)} aria-label={item.title + (isVideo ? ' abspielen' : ' vergrössern')}><img src={isVideo ? item.poster : item.src} alt={item.alt} width="1536" height="1024" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'}/>{isVideo && <svg className="software-play-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="m26 20 19 12-19 12Z"/></svg>}<span>{isVideo ? 'Film abspielen' : 'Bild vergrössern'}</span></button><figcaption>{item.caption}</figcaption></figure>;
+}
+
+function SoftwareRecordings({ onOpen }) {
+  return <section className="software-recordings" id="softwarefilme" aria-labelledby="software-recordings-title"><p className="software-eyebrow">Originalfilme aus meiner Entwicklungsarbeit</p><h2 id="software-recordings-title">Die Software in Aktion.</h2><p className="software-recordings-intro">Von der Bildschirmoberfläche bis zur bewegten Puppe: drei Einblicke in den tatsächlichen Entwicklungsstand.</p><div className="software-recordings-grid">{SOFTWARE_VIDEOS.map(item => <article key={item.id}><p className="software-recording-type">{item.typeLabel}</p><h3>{item.title}</h3><SoftwareMedia item={item} onOpen={onOpen}/></article>)}</div></section>;
 }
 
 function Workflow({ title, steps }) {
@@ -76,14 +86,16 @@ export default function Software() {
     const previousTitle = document.title, previousLanguage = document.documentElement.lang;
     document.title = 'Software & Entwicklung · Swiss Animatronic Works';
     document.documentElement.lang = 'de-CH';
-    window.scrollTo(0, 0);
+    const anchor = document.getElementById(window.location.hash.slice(1));
+    if (anchor) anchor.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
     return () => { document.title = previousTitle; document.documentElement.lang = previousLanguage; };
   }, []);
 
   return <main className="software-page">
     <header className="software-hero">
       <p className="software-eyebrow">Software &amp; Entwicklung · Swiss Animatronic Works</p>
-      <div className="software-hero-layout"><div><h1>Eigene Werkzeuge.<span>Für lebendige Figuren.</span></h1><p>Hinter meinen Figuren stehen auch eigene Softwareprojekte – nach meinen Ideen und Anforderungen, mit KI-Unterstützung entwickelt.</p><Link to="/motivation">Mein persönlicher Antrieb</Link></div><SoftwareMedia item={PROJECT_MEDIA.builderView} onOpen={setSelectedMedia} priority/></div>
+      <div className="software-hero-layout"><div><h1>Eigene Werkzeuge.<span>Für lebendige Figuren.</span></h1><p>Hinter meinen Figuren stehen auch eigene Softwareprojekte – nach meinen Ideen und Anforderungen, mit KI-Unterstützung entwickelt.</p><a className="software-films-link" href="#softwarefilme">Die Softwarefilme ansehen</a><Link to="/motivation">Mein persönlicher Antrieb</Link></div><SoftwareMedia item={PROJECT_MEDIA.builderView} onOpen={setSelectedMedia} priority/></div>
     </header>
 
     <nav className="software-project-nav" aria-label="Softwareprojekte">
@@ -91,6 +103,8 @@ export default function Software() {
       <a href="#virtuelle-werkstatt"><ProjectIcon kind="workshop"/><span>Virtuelle Werkstatt<small>Räume und Modelle verbinden</small></span></a>
       <a href="#saw-facelab"><ProjectIcon kind="face"/><span>SAW FaceLab<small>Mimik von innen gestalten</small></span></a>
     </nav>
+
+    <SoftwareRecordings onOpen={setSelectedMedia}/>
 
     <SystemDiagram/>
 
@@ -122,7 +136,7 @@ export default function Software() {
 
     <aside className="software-purpose" aria-labelledby="software-purpose-title"><p className="software-eyebrow">Von der Idee zur Erprobung</p><h2 id="software-purpose-title">Software, die aus der Werkstatt entsteht.</h2><p>Die Programme sind Werkzeuge meiner eigenen Entwicklungsarbeit. Neue Funktionen sollen sich an konkreten Figuren und realen Versuchen bewähren. Vorhandene Prototypen und geplante Erweiterungen sind deshalb jeweils gekennzeichnet.</p><div><Link to="/technology">Einblicke in die Technik</Link><Link to="/contact">Über die Entwicklung sprechen</Link></div></aside>
     <dialog ref={dialogRef} className="software-media-dialog" aria-labelledby="software-media-title" onCancel={() => setSelectedMedia(null)} onClose={() => setSelectedMedia(null)} onClick={event => { if (event.target === event.currentTarget) setSelectedMedia(null); }}>
-      {selectedMedia && <section><header><h2 id="software-media-title">{selectedMedia.title}</h2><button type="button" aria-label="Bildansicht schliessen" onClick={() => setSelectedMedia(null)}>×</button></header>{selectedMedia.kind === 'video' ? <video key={selectedMedia.src} src={selectedMedia.src} poster={selectedMedia.poster} controls playsInline preload="metadata"/> : <img src={selectedMedia.src} alt={selectedMedia.alt}/>}<p>{selectedMedia.caption}</p></section>}
+      {selectedMedia && <section><header><h2 id="software-media-title">{selectedMedia.title}</h2><button type="button" aria-label={selectedMedia.kind === 'video' ? 'Video schliessen' : 'Bildansicht schliessen'} onClick={() => setSelectedMedia(null)}>×</button></header>{selectedMedia.kind === 'video' ? <video key={selectedMedia.src} src={selectedMedia.src} poster={selectedMedia.poster} controls autoPlay playsInline preload="metadata" aria-label={selectedMedia.title}>Dein Browser unterstützt dieses Video nicht. <a href={selectedMedia.src}>Film öffnen</a></video> : <img src={selectedMedia.src} alt={selectedMedia.alt}/>}<p>{selectedMedia.caption}</p></section>}
     </dialog>
   </main>;
 }
